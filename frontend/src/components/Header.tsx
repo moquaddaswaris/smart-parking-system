@@ -15,7 +15,7 @@ export default function Header({
   lastSync,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-card/98 backdrop-blur-md shadow-2xs">
+    <header className="sticky top-0 z-40 bg-card/98 backdrop-blur-md">
       <div className="mx-auto flex h-14 sm:h-16 max-w-5xl items-center justify-between px-3.5 sm:px-6">
         {/* RGIPT Smart Parking Product Brand */}
         <div className="flex items-center gap-3 min-w-0">
@@ -62,6 +62,8 @@ export default function Header({
           </button>
         </div>
       </div>
+      {/* Small subtle border instead of full 100% heavy edge-to-edge line */}
+      <div className="mx-auto w-36 sm:w-52 h-[1.5px] rounded-full bg-slate-200/80" />
     </header>
   );
 }

@@ -8,6 +8,7 @@ interface ParkingBayProps {
   isFitMode: boolean;
   matchesFilter: boolean;
   isSelected: boolean;
+  isSaved?: boolean;
   onSelect: (slot: ParkingSlotData) => void;
 }
 
@@ -49,6 +50,7 @@ export default function ParkingBay({
   isFitMode,
   matchesFilter,
   isSelected,
+  isSaved = false,
   onSelect,
 }: ParkingBayProps) {
   const { id, occupied } = slot;
@@ -60,52 +62,67 @@ export default function ParkingBay({
   const selectedClass = isSelected
     ? "ring-2 ring-sky-400 ring-offset-2 z-10"
     : "";
-  const cvStyleClass = occupied ? "cv-bay-occupied" : "cv-bay-available";
+  const savedRingClass = "";
+  const cvStyleClass = isSaved
+    ? "cv-bay-saved"
+    : occupied
+      ? "cv-bay-occupied"
+      : "cv-bay-available";
 
   if (occupied) {
-    const badgeText = isFitMode ? code : `${code}: BUSY`;
+    const badgeText = isSaved
+      ? (isFitMode ? code : `${code}: SPOT`)
+      : (isFitMode ? code : `${code}: BUSY`);
+    const badgeColorClass = isSaved ? "bg-primary text-white" : "bg-[#dc2626] text-white";
     const badgeClass = isFitMode
-      ? "w-full text-center py-[2px] rounded-xs bg-[#dc2626] text-white font-mono text-[7px] font-bold leading-none tracking-tighter"
-      : "w-full text-center py-0.5 px-0.5 rounded-xs bg-[#dc2626] text-white font-mono text-[8px] font-bold leading-none tracking-tight shadow-xs truncate";
+      ? `w-full text-center py-0.5 rounded-xs ${badgeColorClass} font-mono text-[9px] sm:text-[10px] font-black leading-tight tracking-tight shadow-xs`
+      : `w-full text-center py-0.5 px-0.5 rounded-xs ${badgeColorClass} font-mono text-[11px] sm:text-[12px] font-black leading-tight tracking-tight shadow-xs truncate`;
 
     return (
       <button
         type="button"
         onClick={() => onSelect(slot)}
-        aria-label={`${code} Occupied`}
-        className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} ${selectedClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95`}
+        aria-label={`${code} ${isSaved ? "My Spot" : "Occupied"}`}
+        className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} ${selectedClass} ${savedRingClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
       >
         <span className={badgeClass}>{badgeText}</span>
-        <div className="my-auto flex items-center justify-center">
+        <div className="my-auto flex flex-col items-center justify-center">
           <VerticalCarGraphic styleIdx={styleIdx} isFitMode={isFitMode} />
         </div>
       </button>
     );
   }
 
-  const badgeText = isFitMode ? code : `${code}: FREE`;
+  // Not occupied (or occupied detection pending)
+  const badgeText = isSaved
+    ? (isFitMode ? code : `${code}: SPOT`)
+    : (isFitMode ? code : `${code}: FREE`);
+  const badgeColorClass = isSaved ? "bg-primary text-white" : "bg-[#16a34a] text-white";
   const badgeClass = isFitMode
-    ? "w-full text-center py-[2px] rounded-xs bg-[#16a34a] text-white font-mono text-[7px] font-bold leading-none tracking-tighter"
-    : "w-full text-center py-0.5 px-0.5 rounded-xs bg-[#16a34a] text-white font-mono text-[8px] font-bold leading-none tracking-tight shadow-xs truncate";
+    ? `w-full text-center py-0.5 rounded-xs ${badgeColorClass} font-mono text-[9px] sm:text-[10px] font-black leading-tight tracking-tight shadow-xs`
+    : `w-full text-center py-0.5 px-0.5 rounded-xs ${badgeColorClass} font-mono text-[11px] sm:text-[12px] font-black leading-tight tracking-tight shadow-xs truncate`;
 
   return (
     <button
       type="button"
       onClick={() => onSelect(slot)}
-      aria-label={`${code} Available`}
-      className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} ${selectedClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95`}
+      aria-label={`${code} ${isSaved ? "My Spot" : "Available"}`}
+      className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} ${selectedClass} ${savedRingClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
     >
       <span className={badgeClass}>{badgeText}</span>
-      {isFitMode ? (
-        <span className="my-auto text-[6.5px] font-black text-emerald-950 uppercase">
+      {isSaved ? (
+        <span className="my-auto text-[7px] sm:text-[8px] font-black text-primary uppercase tracking-tight">
+          MY SPOT
+        </span>
+      ) : isFitMode ? (
+        <span className="my-auto text-[6.5px] sm:text-[7.5px] font-black text-emerald-950 uppercase">
           FREE
         </span>
       ) : (
-        <span className="my-auto text-[8px] font-black uppercase tracking-wider text-emerald-950/90 -rotate-90">
-          AVAIL
+        <span className="my-auto text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-emerald-950">
+          FREE
         </span>
       )}
     </button>
   );
 }
-

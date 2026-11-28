@@ -19,7 +19,6 @@ interface SlotDetailSheetProps {
   onClose: () => void;
   isSaved: boolean;
   onToggleSave: (slotId: number) => void;
-  onToggleSlotOccupancy?: (slotId: number) => void;
 }
 
 export default function SlotDetailSheet({
@@ -27,7 +26,6 @@ export default function SlotDetailSheet({
   onClose,
   isSaved,
   onToggleSave,
-  onToggleSlotOccupancy,
 }: SlotDetailSheetProps) {
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -109,6 +107,11 @@ export default function SlotDetailSheet({
                 >
                   {occupied ? "Occupied" : "Available"}
                 </span>
+                {isSaved && (
+                  <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                    My Spot
+                  </span>
+                )}
               </div>
               <p className="text-xs font-bold text-muted mt-0.5">{zoneLabel}</p>
             </div>
@@ -171,41 +174,26 @@ export default function SlotDetailSheet({
           </div>
         )}
 
-        {/* Action Buttons */}
-        <div className="mt-4 flex flex-col gap-2">
-          {/* Toggle slot status for testing / manual override */}
-          {onToggleSlotOccupancy && (
-            <button
-              type="button"
-              onClick={() => onToggleSlotOccupancy(id)}
-              className={`touch-target flex items-center justify-center gap-2 rounded-xl border-2 py-2.5 px-4 text-xs font-black transition active:scale-95 ${
-                occupied
-                  ? "bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-500 shadow-xs"
-                  : "bg-red-600 hover:bg-red-500 text-white border-red-500 shadow-xs"
-              }`}
-            >
-              <span>{occupied ? `Mark ${slotCode} Available (Free)` : `Mark ${slotCode} Occupied (Busy)`}</span>
-            </button>
-          )}
-
+        {/* Action Button: Minimalist & Clean */}
+        <div className="mt-4">
           <button
             type="button"
             onClick={() => onToggleSave(id)}
-            className={`touch-target flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-2.5 text-xs font-bold transition active:scale-95 ${
+            className={`touch-target w-full flex items-center justify-center gap-2 rounded-xl py-2.5 px-4 text-xs font-black transition active:scale-95 cursor-pointer shadow-xs ${
               isSaved
-                ? "border-primary bg-primary text-white shadow-xs"
-                : "border-border bg-border-subtle text-foreground hover:bg-slate-200"
+                ? "bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-300 hover:border-red-300"
+                : "bg-primary hover:bg-primary-hover text-white shadow-2xs"
             }`}
           >
             {isSaved ? (
               <>
-                <BookmarkCheck className="h-4 w-4" />
-                <span>Saved as Your Spot (Tap to Clear)</span>
+                <BookmarkCheck className="h-4 w-4 text-primary" />
+                <span>My Spot · Tap to Leave</span>
               </>
             ) : (
               <>
-                <Bookmark className="h-4 w-4" />
-                <span>I Parked Here (Save Spot)</span>
+                <Car className="h-4 w-4 text-white/90" />
+                <span>I Parked Here</span>
               </>
             )}
           </button>

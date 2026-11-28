@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useParkingStatus } from "@/hooks/useParkingStatus";
 import { useSlotFilter } from "@/hooks/useSlotFilter";
 import { ActiveTab, ParkingSlotData } from "@/types/parking";
@@ -9,36 +9,32 @@ import Header from "@/components/Header";
 import QuickStats from "@/components/QuickStats";
 import FilterBar from "@/components/FilterBar";
 import CourtyardMap from "@/components/CourtyardMap";
-import ParkingGrid from "@/components/ParkingGrid";
 import SlotDetailSheet from "@/components/SlotDetailSheet";
 import CampusInfoView from "@/components/CampusInfoView";
 
-import { Grid, Info, Map, LayoutGrid } from "lucide-react";
+import { Grid, Info } from "lucide-react";
 
 export default function Home() {
   const {
     data,
-    isRefreshing,
     refresh,
+    isRefreshing,
   } = useParkingStatus();
 
+  // Filter hook handles counting and status filtering
   const {
     statusFilter,
     setStatusFilter,
     stats,
-    filteredSlots,
   } = useSlotFilter(data);
 
   // Tab navigation state: 'slots' | 'info'
   const [activeTab, setActiveTab] = useState<ActiveTab>("slots");
 
-  // Display style in Slots tab: 'courtyard' (physical map) vs 'grid' (cards)
-  const [slotViewStyle, setSlotViewStyle] = useState<"courtyard" | "grid">("courtyard");
-
   // Slot detail sheet state
   const [detailSlot, setDetailSlot] = useState<ParkingSlotData | null>(null);
 
-  // Saved parking spot in localStorage for mobile driver convenience
+  // Saved parking spot in localStorage for individual mobile driver convenience
   const [savedSlotId, setSavedSlotId] = useState<number | null>(null);
 
   useEffect(() => {
@@ -48,7 +44,7 @@ export default function Home() {
         setSavedSlotId(Number(stored));
       }
     } catch {
-      // Ignore storage errors in private browsing
+      // LocalStorage access might fail in privacy-restricted browser contexts
     }
   }, []);
 
@@ -64,18 +60,6 @@ export default function Home() {
     } catch {
       // Ignore storage errors
     }
-  };
-
-  // Interactive toggle for testing individual slot state in the sheet
-  const handleToggleSlotOccupancy = useCallback((slotId: number) => {
-    setDetailSlot((prev) => {
-      if (!prev || prev.id !== slotId) return prev;
-      return { ...prev, occupied: !prev.occupied };
-    });
-  }, []);
-
-  const handleResetFilters = () => {
-    setStatusFilter("all");
   };
 
   return (
@@ -94,32 +78,34 @@ export default function Home() {
         className="mx-auto w-full max-w-4xl flex-1 px-3 py-3 pb-8 focus:outline-none sm:px-6 sm:py-5"
       >
         <div className="flex flex-col gap-3.5">
-          {/* Smart Parking Dashboard Header (Visible on Mobile & Desktop) */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-b-2 border-border pb-2.5">
+          {/* Smart Parking Dashboard Header with View Switcher at Top */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
             <div>
               <h1 className="text-lg sm:text-2xl font-black tracking-tight text-foreground">
-                Smart Parking Dashboard
+                RGIPT Smart Parking Dashboard
               </h1>
-              <p className="text-xs font-bold text-muted">
-                Live Campus Lot Overview · 19 Total Bays
+              <p className="text-xs sm:text-sm font-semibold text-muted">
+                19-Bay Courtyard · Zone 1 (P01–P07) · Zone 2 (6 Up / 6 Down)
               </p>
             </div>
 
-            {/* Navigation Tabs (Available on Mobile & Desktop) */}
+            {/* Main Primary View Switcher: Parking Slots vs Lot Info */}
             <div
               role="tablist"
-              aria-label="View selection"
-              className="flex items-center gap-1 rounded-xl border-2 border-border bg-card p-1 shadow-2xs self-start sm:self-auto"
+              aria-label="Parking Dashboard Navigation"
+              className="flex items-center gap-1 rounded-xl border border-border/80 bg-card p-1 shadow-2xs self-start sm:self-auto"
             >
               <button
                 type="button"
                 role="tab"
+                id="tab-slots"
                 aria-selected={activeTab === "slots"}
+                aria-controls="panel-slots"
                 onClick={() => setActiveTab("slots")}
-                className={`touch-target flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black transition cursor-pointer ${
+                className={`touch-target flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${
                   activeTab === "slots"
                     ? "bg-primary text-white shadow-xs"
-                    : "text-muted hover:text-foreground"
+                    : "text-muted hover:text-foreground hover:bg-slate-50"
                 }`}
               >
                 <Grid className="h-3.5 w-3.5" />
@@ -129,12 +115,14 @@ export default function Home() {
               <button
                 type="button"
                 role="tab"
+                id="tab-info"
                 aria-selected={activeTab === "info"}
+                aria-controls="panel-info"
                 onClick={() => setActiveTab("info")}
-                className={`touch-target flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black transition cursor-pointer ${
+                className={`touch-target flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${
                   activeTab === "info"
                     ? "bg-primary text-white shadow-xs"
-                    : "text-muted hover:text-foreground"
+                    : "text-muted hover:text-foreground hover:bg-slate-50"
                 }`}
               >
                 <Info className="h-3.5 w-3.5" />
@@ -152,7 +140,7 @@ export default function Home() {
           {/* Active Tab View */}
           {activeTab === "slots" && (
             <div className="flex flex-col gap-3">
-              {/* Filter Bar with Perfectly Fitted 3-Segment Control (All / Free / Occupied) */}
+              {/* Filter Bar with Fitted 3-Segment Control (All / Free / Occupied) */}
               <FilterBar
                 statusFilter={statusFilter}
                 onFilterChange={setStatusFilter}
@@ -163,59 +151,57 @@ export default function Home() {
                 }}
               />
 
-              {/* Exact Physical 19-Slot Map or Cards Grid */}
-              {slotViewStyle === "courtyard" ? (
-                <CourtyardMap
-                  slots={data?.slots || []}
-                  selectedSlotId={detailSlot?.id || null}
-                  onSelectSlot={(slot) => setDetailSlot(slot)}
-                  statusFilter={statusFilter}
-                />
-              ) : (
-                <ParkingGrid
-                  slots={filteredSlots}
-                  onSelectSlot={(slot) => setDetailSlot(slot)}
-                  savedSlotId={savedSlotId}
-                  onResetFilters={handleResetFilters}
-                />
-              )}
+              {/* Visual 19-Slot Courtyard Map */}
+              <CourtyardMap
+                slots={data?.slots || []}
+                selectedSlotId={detailSlot?.id || null}
+                savedSlotId={savedSlotId}
+                onSelectSlot={(slot) => setDetailSlot(slot)}
+                statusFilter={statusFilter}
+              />
 
-              {/* View Switcher: Moved to the Bottom of the Map/Grid */}
-              <div className="flex items-center justify-between px-1 pt-1 border-t border-border/60">
-                <span className="text-xs font-black text-foreground">
-                  {slotViewStyle === "courtyard"
-                    ? "Visual Lot Map"
-                    : "Slot Cards (6 Up / 6 Down)"}
-                </span>
-
-                <div className="flex items-center gap-1 bg-slate-200/80 p-0.5 rounded-lg text-xs font-bold">
-                  <button
-                    type="button"
-                    onClick={() => setSlotViewStyle("courtyard")}
-                    className={`touch-target px-2.5 py-1 rounded-md flex items-center gap-1.5 transition cursor-pointer ${
-                      slotViewStyle === "courtyard"
-                        ? "bg-white text-slate-900 shadow-2xs font-black"
-                        : "text-slate-600 hover:text-slate-900 font-bold"
-                    }`}
-                  >
-                    <Map className="h-3.5 w-3.5 text-primary" />
-                    <span>Lot Map</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setSlotViewStyle("grid")}
-                    className={`touch-target px-2.5 py-1 rounded-md flex items-center gap-1.5 transition cursor-pointer ${
-                      slotViewStyle === "grid"
-                        ? "bg-white text-slate-900 shadow-2xs font-black"
-                        : "text-slate-600 hover:text-slate-900 font-bold"
-                    }`}
-                  >
-                    <LayoutGrid className="h-3.5 w-3.5 text-slate-600" />
-                    <span>Cards</span>
-                  </button>
+              {/* My Parked Spot Banner: Minimalist & Theme-Consistent */}
+              {savedSlotId && (
+                <div className="flex items-center justify-between rounded-xl border border-border bg-card p-2.5 sm:p-3 shadow-2xs animate-in fade-in">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="flex h-8 w-11 sm:h-9 sm:w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-white font-mono text-xs sm:text-sm font-black tracking-tight shadow-2xs">
+                      P{String(savedSlotId).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0 truncate">
+                      <span className="text-xs sm:text-sm font-black text-foreground block truncate">
+                        My Parked Spot
+                      </span>
+                      <span className="text-[11px] font-semibold text-muted block truncate">
+                        Bay P{String(savedSlotId).padStart(2, "0")}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const slot =
+                          data?.slots.find((s) => s.id === savedSlotId) || {
+                            id: savedSlotId,
+                            occupied: true,
+                          };
+                        setDetailSlot(slot);
+                      }}
+                      className="touch-target rounded-lg bg-primary hover:bg-primary-hover px-2.5 py-1 text-xs font-black text-white shadow-2xs transition active:scale-95 cursor-pointer"
+                    >
+                      Locate
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleSave(savedSlotId)}
+                      className="touch-target rounded-lg border border-border bg-card hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-muted hover:text-foreground transition active:scale-95 cursor-pointer"
+                      title="Leave Spot"
+                    >
+                      Leave
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           )}
 
@@ -235,8 +221,9 @@ export default function Home() {
         </div>
       </main>
 
-      {/* Minimalist Footer with Engineering Credits */}
-      <footer className="mt-auto border-t border-border/60 py-3.5 px-3 sm:px-6 text-center bg-card/50">
+      {/* Minimalist Footer with 95%+ very thin grey top border */}
+      <footer className="mt-auto py-3.5 px-3 sm:px-6 text-center bg-card/50">
+        <div className="w-[96%] max-w-5xl mx-auto h-[1px] bg-slate-300 mb-3.5" />
         <p className="text-xs font-bold text-foreground">
           © {new Date().getFullYear()} Developed by S&amp;T RGIPT
         </p>
@@ -251,7 +238,6 @@ export default function Home() {
         onClose={() => setDetailSlot(null)}
         isSaved={detailSlot ? savedSlotId === detailSlot.id : false}
         onToggleSave={handleToggleSave}
-        onToggleSlotOccupancy={handleToggleSlotOccupancy}
       />
     </div>
   );

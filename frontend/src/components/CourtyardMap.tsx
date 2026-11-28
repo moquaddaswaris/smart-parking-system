@@ -8,6 +8,7 @@ import { Maximize2, MoveHorizontal, Ban, Bike } from "lucide-react";
 interface CourtyardMapProps {
   slots: ParkingSlotData[];
   selectedSlotId: number | null;
+  savedSlotId?: number | null;
   onSelectSlot: (slot: ParkingSlotData) => void;
   statusFilter: SlotFilterStatus;
 }
@@ -15,6 +16,7 @@ interface CourtyardMapProps {
 export default function CourtyardMap({
   slots,
   selectedSlotId,
+  savedSlotId,
   onSelectSlot,
   statusFilter,
 }: CourtyardMapProps) {
@@ -111,8 +113,8 @@ export default function CourtyardMap({
             type="button"
             onClick={() => setHorizontalMode("detail")}
             className={`touch-target py-1 px-2.5 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1.5 ${!isFit
-                ? "bg-white text-slate-900 shadow-xs border border-slate-200/80 font-black"
-                : "text-slate-600 hover:text-slate-900 font-bold"
+              ? "bg-white text-slate-900 shadow-xs border border-slate-200/80 font-black"
+              : "text-slate-600 hover:text-slate-900 font-bold"
               }`}
           >
             <MoveHorizontal className="h-3.5 w-3.5 text-sky-600" />
@@ -123,8 +125,8 @@ export default function CourtyardMap({
             type="button"
             onClick={() => setHorizontalMode("fit")}
             className={`touch-target py-1 px-2.5 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1.5 ${isFit
-                ? "bg-white text-slate-900 shadow-xs border border-slate-200/80 font-black"
-                : "text-slate-600 hover:text-slate-900 font-bold"
+              ? "bg-white text-slate-900 shadow-xs border border-slate-200/80 font-black"
+              : "text-slate-600 hover:text-slate-900 font-bold"
               }`}
           >
             <Maximize2 className="h-3.5 w-3.5 text-emerald-600" />
@@ -231,6 +233,7 @@ export default function CourtyardMap({
                     isFitMode={isFit}
                     matchesFilter={matchesFilter(slot)}
                     isSelected={selectedSlotId === slot.id}
+                    isSaved={savedSlotId === slot.id}
                     onSelect={onSelectSlot}
                   />
                 ))}
@@ -265,9 +268,8 @@ export default function CourtyardMap({
                 >
                   <Ban className={`text-amber-400 shrink-0 ${isFit ? "w-2.5 h-2.5" : "w-3 h-3"}`} />
                   <span
-                    className={`font-black uppercase tracking-widest whitespace-nowrap [writing-mode:vertical-rl] rotate-180 ${
-                      isFit ? "text-[5.5px]" : "text-[8px]"
-                    }`}
+                    className={`font-black uppercase tracking-widest whitespace-nowrap [writing-mode:vertical-rl] rotate-180 ${isFit ? "text-[5.5px]" : "text-[8px]"
+                      }`}
                   >
                     NO PARKING ZONE
                   </span>
@@ -313,6 +315,7 @@ export default function CourtyardMap({
                       isFitMode={isFit}
                       matchesFilter={matchesFilter(slot)}
                       isSelected={selectedSlotId === slot.id}
+                      isSaved={savedSlotId === slot.id}
                       onSelect={onSelectSlot}
                     />
                   ))}
@@ -335,6 +338,7 @@ export default function CourtyardMap({
                       isFitMode={isFit}
                       matchesFilter={matchesFilter(slot)}
                       isSelected={selectedSlotId === slot.id}
+                      isSaved={savedSlotId === slot.id}
                       onSelect={onSelectSlot}
                     />
                   ))}

@@ -24,28 +24,23 @@ export default function CampusInfoView({
 }: CampusInfoViewProps) {
   return (
     <div className="space-y-4">
-      {/* Saved Slot Notice */}
+      {/* Saved Spot Quick Bar */}
       {savedSlotId && (
-        <div className="flex items-center justify-between rounded-2xl border-2 border-primary/30 bg-primary-light p-4 text-foreground">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white shadow-2xs">
-              <BookmarkCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-xs font-bold text-primary uppercase tracking-wider">
-                Saved Parking Spot
-              </p>
-              <p className="text-base font-black text-foreground">
-                You are parked at Slot {String(savedSlotId).padStart(2, "0")}
-              </p>
-            </div>
+        <div className="flex items-center justify-between rounded-xl border border-sky-200 bg-sky-50/80 px-3.5 py-2.5 text-foreground shadow-2xs">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-600 text-white font-mono text-xs font-black shadow-2xs">
+              P{String(savedSlotId).padStart(2, "0")}
+            </span>
+            <p className="text-xs font-black text-slate-800">
+              My Spot · Bay P{String(savedSlotId).padStart(2, "0")}
+            </p>
           </div>
           <button
             type="button"
             onClick={onSelectSavedSlot}
-            className="touch-target rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-white shadow-xs active:scale-95 cursor-pointer"
+            className="touch-target rounded-lg bg-sky-600 hover:bg-sky-700 px-3 py-1.5 text-xs font-black text-white shadow-2xs active:scale-95 cursor-pointer"
           >
-            Locate Spot
+            Locate
           </button>
         </div>
       )}
@@ -108,7 +103,7 @@ export default function CampusInfoView({
             <PhoneCall className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
             <div>
               <h4 className="text-xs font-black text-foreground">Campus Security &amp; Helpdesk</h4>
-              <p className="mt-0.5 text-xs font-semibold text-muted">Security Control Gate 1 (Ext: 1001)</p>
+              <p className="mt-0.5 text-xs font-semibold text-muted">Security Control Gate 1</p>
             </div>
           </div>
         </div>
@@ -148,21 +143,27 @@ export default function CampusInfoView({
                 Development &amp; Engineering Team
               </h3>
               <p className="text-[11px] font-semibold text-muted">
-                Smart Parking System · Science &amp; Technology Council, RGIPT
+                Smart Parking System · RGIPT
               </p>
             </div>
           </div>
           <span className="hidden sm:inline-flex items-center rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-1 text-[11px] font-black text-slate-800">
-            S&amp;T RGIPT
+            RGIPT
           </span>
         </div>
 
-        {/* 3 Developers with Photos (Supports real photos: moquaddas.jpg, jitesh.jpg, arin.jpg with svg fallback) */}
+        {/* 3 Developers with Photos and Links */}
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {/* Developer 1: Moquaddas Waris */}
-          <div className="rounded-2xl border-2 border-slate-200 bg-white p-4 transition-all hover:border-primary/40 hover:shadow-xs">
+          <a
+            href="https://moquaddaswaris.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block rounded-2xl border-2 border-slate-200 bg-white p-4 transition-all hover:border-primary/50 hover:shadow-md cursor-pointer"
+            title="Moquaddas Waris"
+          >
             <div className="flex flex-col items-center text-center">
-              <div className="relative h-20 w-20 rounded-full border-2 border-primary/30 p-0.5 bg-slate-100 shadow-xs overflow-hidden">
+              <div className="relative h-20 w-20 rounded-full border-2 border-primary/30 p-0.5 bg-slate-100 shadow-xs overflow-hidden group-hover:border-primary transition-colors">
                 <img
                   src="/team/moquaddas.jpg"
                   onError={(e) => {
@@ -175,22 +176,28 @@ export default function CampusInfoView({
                   className="h-full w-full object-cover rounded-full"
                 />
               </div>
-              <h4 className="mt-2.5 text-sm font-black text-foreground">
+              <h4 className="mt-2.5 text-sm font-black text-foreground group-hover:text-primary transition-colors">
                 Moquaddas Waris
               </h4>
               <p className="font-mono text-xs font-bold text-primary mt-0.5">
                 24CD3026
               </p>
-              <span className="mt-2 inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[10px] font-bold text-slate-600">
+              <span className="mt-2 inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 group-hover:bg-primary/10 group-hover:text-primary group-hover:border-primary/30 transition-colors">
                 Developer
               </span>
             </div>
-          </div>
+          </a>
 
           {/* Developer 2: Jitesh Saagar */}
-          <div className="rounded-2xl border-2 border-slate-200 bg-white p-4 transition-all hover:border-indigo-400/40 hover:shadow-xs">
+          <a
+            href="https://jiteshsaagar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block rounded-2xl border-2 border-slate-200 bg-white p-4 transition-all hover:border-indigo-400/50 hover:shadow-md cursor-pointer"
+            title="Jitesh Saagar"
+          >
             <div className="flex flex-col items-center text-center">
-              <div className="relative h-20 w-20 rounded-full border-2 border-indigo-400/30 p-0.5 bg-slate-100 shadow-xs overflow-hidden">
+              <div className="relative h-20 w-20 rounded-full border-2 border-indigo-400/30 p-0.5 bg-slate-100 shadow-xs overflow-hidden group-hover:border-indigo-500 transition-colors">
                 <img
                   src="/team/jitesh.jpg"
                   onError={(e) => {
@@ -203,22 +210,28 @@ export default function CampusInfoView({
                   className="h-full w-full object-cover rounded-full"
                 />
               </div>
-              <h4 className="mt-2.5 text-sm font-black text-foreground">
+              <h4 className="mt-2.5 text-sm font-black text-foreground group-hover:text-indigo-600 transition-colors">
                 Jitesh Saagar
               </h4>
               <p className="font-mono text-xs font-bold text-indigo-600 mt-0.5">
                 24MC3041
               </p>
-              <span className="mt-2 inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[10px] font-bold text-slate-600">
+              <span className="mt-2 inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 group-hover:bg-indigo-50 group-hover:text-indigo-600 group-hover:border-indigo-200 transition-colors">
                 Developer
               </span>
             </div>
-          </div>
+          </a>
 
           {/* Developer 3: Arin Kumar */}
-          <div className="rounded-2xl border-2 border-slate-200 bg-white p-4 transition-all hover:border-emerald-400/40 hover:shadow-xs">
+          <a
+            href="https://arinkumar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block rounded-2xl border-2 border-slate-200 bg-white p-4 transition-all hover:border-emerald-400/50 hover:shadow-md cursor-pointer"
+            title="Arin Kumar"
+          >
             <div className="flex flex-col items-center text-center">
-              <div className="relative h-20 w-20 rounded-full border-2 border-emerald-400/30 p-0.5 bg-slate-100 shadow-xs overflow-hidden">
+              <div className="relative h-20 w-20 rounded-full border-2 border-emerald-400/30 p-0.5 bg-slate-100 shadow-xs overflow-hidden group-hover:border-emerald-500 transition-colors">
                 <img
                   src="/team/arin.jpg"
                   onError={(e) => {
@@ -231,17 +244,17 @@ export default function CampusInfoView({
                   className="h-full w-full object-cover rounded-full"
                 />
               </div>
-              <h4 className="mt-2.5 text-sm font-black text-foreground">
+              <h4 className="mt-2.5 text-sm font-black text-foreground group-hover:text-emerald-600 transition-colors">
                 Arin Kumar
               </h4>
               <p className="font-mono text-xs font-bold text-emerald-600 mt-0.5">
                 24IT3008
               </p>
-              <span className="mt-2 inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[10px] font-bold text-slate-600">
+              <span className="mt-2 inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 group-hover:bg-emerald-50 group-hover:text-emerald-600 group-hover:border-emerald-200 transition-colors">
                 Developer
               </span>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </div>
