@@ -39,14 +39,14 @@ export default function QuickStats({ stats, zoneName, slots = [] }: QuickStatsPr
             {available}
           </span>
           <span className="text-xs font-black text-emerald-700">Available</span>
-          <span className="text-slate-300 font-bold">/</span>
+          <span className="text-stone-300 font-bold">/</span>
           <span className="text-xl font-black text-red-600 leading-none tabular-nums sm:text-2xl">
             {occupied}
           </span>
           <span className="text-xs font-black text-red-600">Occupied</span>
         </div>
 
-        <span className="text-[11px] font-black text-slate-700 bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-lg tabular-nums">
+        <span className="text-[11px] font-black text-foreground bg-border-subtle border border-border px-2.5 py-0.5 rounded-lg tabular-nums">
           {total} Total
         </span>
       </div>
@@ -57,7 +57,7 @@ export default function QuickStats({ stats, zoneName, slots = [] }: QuickStatsPr
         aria-label="19-slot spatial bar with 6 up and 6 down"
       >
         {/* Left 7 segments (Zone 1: P01–P07) */}
-        <div className="grid grid-cols-7 gap-[2px] h-6 flex-[7] rounded-l-md overflow-hidden bg-slate-200">
+        <div className="grid grid-cols-7 gap-[2px] h-6 flex-[7] rounded-l-md overflow-hidden bg-stone-200">
           {zone1Slots.map((s) => (
             <span
               key={`bar-z1-${s.id}`}
@@ -82,7 +82,7 @@ export default function QuickStats({ stats, zoneName, slots = [] }: QuickStatsPr
         {/* Right 12 segments: 6 Up and 6 Down (Zone 2: P08–P19) */}
         <div className="flex flex-col gap-[2px] flex-[12]">
           {/* Upper Row: 6 Up (P19 → P14) */}
-          <div className="grid grid-cols-6 gap-[2px] h-[11px] rounded-tr-md overflow-hidden bg-slate-200">
+          <div className="grid grid-cols-6 gap-[2px] h-[11px] rounded-tr-md overflow-hidden bg-stone-200">
             {zone2TopRow.map((s) => (
               <span
                 key={`bar-z2-top-${s.id}`}
@@ -95,7 +95,7 @@ export default function QuickStats({ stats, zoneName, slots = [] }: QuickStatsPr
           </div>
 
           {/* Lower Row: 6 Down (P08 → P13) */}
-          <div className="grid grid-cols-6 gap-[2px] h-[11px] rounded-br-md overflow-hidden bg-slate-200">
+          <div className="grid grid-cols-6 gap-[2px] h-[11px] rounded-br-md overflow-hidden bg-stone-200">
             {zone2BottomRow.map((s) => (
               <span
                 key={`bar-z2-bot-${s.id}`}
@@ -109,18 +109,18 @@ export default function QuickStats({ stats, zoneName, slots = [] }: QuickStatsPr
         </div>
       </div>
 
-      {/* Per-Zone Free Badges & 6 Up / 6 Down indicator */}
-      <div className="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-slate-200">
-        <div className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
-          <span className="text-[10px] font-bold text-slate-600">Zone 1 · 7 Bays</span>
-          <span className="text-[10px] font-black text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded tabular-nums">
+      {/* Per-Zone Free Badges */}
+      <div className="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-border">
+        <div className="flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-lg bg-border-subtle border border-border">
+          <span className="text-[11px] font-extrabold text-foreground truncate">Zone 1 (P01–P07)</span>
+          <span className="text-[10px] font-black text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded tabular-nums shrink-0">
             {zone1Free} Free
           </span>
         </div>
 
-        <div className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
-          <span className="text-[10px] font-bold text-slate-600">Zone 2 · 12 (6 Up / 6 Down)</span>
-          <span className="text-[10px] font-black text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded tabular-nums">
+        <div className="flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-lg bg-border-subtle border border-border">
+          <span className="text-[11px] font-extrabold text-foreground truncate">Zone 2 (P08–P19)</span>
+          <span className="text-[10px] font-black text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded tabular-nums shrink-0">
             {zone2Free} Free
           </span>
         </div>

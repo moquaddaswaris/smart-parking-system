@@ -73,7 +73,7 @@ export default function ParkingBay({
     const badgeText = isSaved
       ? (isFitMode ? code : `${code}: SPOT`)
       : (isFitMode ? code : `${code}: BUSY`);
-    const badgeColorClass = isSaved ? "bg-primary text-white" : "bg-[#dc2626] text-white";
+    const badgeColorClass = isSaved ? "bg-[#1d4ed8] text-white" : "bg-[#dc2626] text-white";
     const badgeClass = isFitMode
       ? `w-full text-center py-0.5 rounded-xs ${badgeColorClass} font-mono text-[9px] sm:text-[10px] font-black leading-tight tracking-tight shadow-xs`
       : `w-full text-center py-0.5 px-0.5 rounded-xs ${badgeColorClass} font-mono text-[11px] sm:text-[12px] font-black leading-tight tracking-tight shadow-xs truncate`;
@@ -86,7 +86,7 @@ export default function ParkingBay({
         className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} ${selectedClass} ${savedRingClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
       >
         <span className={badgeClass}>{badgeText}</span>
-        <div className="my-auto flex flex-col items-center justify-center">
+        <div className="flex-1 w-full flex items-center justify-center">
           <VerticalCarGraphic styleIdx={styleIdx} isFitMode={isFitMode} />
         </div>
       </button>
@@ -97,7 +97,7 @@ export default function ParkingBay({
   const badgeText = isSaved
     ? (isFitMode ? code : `${code}: SPOT`)
     : (isFitMode ? code : `${code}: FREE`);
-  const badgeColorClass = isSaved ? "bg-primary text-white" : "bg-[#16a34a] text-white";
+  const badgeColorClass = isSaved ? "bg-[#1d4ed8] text-white" : "bg-[#16a34a] text-white";
   const badgeClass = isFitMode
     ? `w-full text-center py-0.5 rounded-xs ${badgeColorClass} font-mono text-[9px] sm:text-[10px] font-black leading-tight tracking-tight shadow-xs`
     : `w-full text-center py-0.5 px-0.5 rounded-xs ${badgeColorClass} font-mono text-[11px] sm:text-[12px] font-black leading-tight tracking-tight shadow-xs truncate`;
@@ -110,19 +110,25 @@ export default function ParkingBay({
       className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} ${selectedClass} ${savedRingClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
     >
       <span className={badgeClass}>{badgeText}</span>
-      {isSaved ? (
-        <span className="my-auto text-[7px] sm:text-[8px] font-black text-primary uppercase tracking-tight">
-          MY SPOT
-        </span>
-      ) : isFitMode ? (
-        <span className="my-auto text-[6.5px] sm:text-[7.5px] font-black text-emerald-950 uppercase">
-          FREE
-        </span>
-      ) : (
-        <span className="my-auto text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-emerald-950">
-          FREE
-        </span>
-      )}
+      <div className="flex-1 w-full flex items-center justify-center">
+        {isSaved ? (
+          <span
+            className={`font-sans font-black uppercase text-[#1d4ed8] tracking-tight whitespace-nowrap leading-none -rotate-90 ${
+              isFitMode ? "text-[8.5px] sm:text-[9.5px]" : "text-[10.5px] sm:text-[11.5px]"
+            }`}
+          >
+            MY SPOT
+          </span>
+        ) : (
+          <span
+            className={`font-sans font-black uppercase tracking-tight text-emerald-950 whitespace-nowrap leading-none -rotate-90 ${
+              isFitMode ? "text-[9.5px] sm:text-[10.5px]" : "text-[11.5px] sm:text-[12.5px]"
+            }`}
+          >
+            FREE
+          </span>
+        )}
+      </div>
     </button>
   );
 }

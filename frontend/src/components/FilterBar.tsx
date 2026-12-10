@@ -32,7 +32,7 @@ export default function FilterBar({
         className={`touch-target flex items-center justify-center gap-1.5 rounded-xl py-2 px-1 text-xs font-black transition cursor-pointer select-none ${
           statusFilter === "all"
             ? "bg-primary text-white shadow-xs"
-            : "text-muted hover:text-foreground hover:bg-slate-100"
+            : "text-muted hover:text-foreground hover:bg-border-subtle"
         }`}
       >
         <Layers className="h-3.5 w-3.5 shrink-0" />
@@ -48,7 +48,7 @@ export default function FilterBar({
         className={`touch-target flex items-center justify-center gap-1.5 rounded-xl py-2 px-1 text-xs font-black transition cursor-pointer select-none ${
           statusFilter === "available"
             ? "bg-success text-white shadow-xs"
-            : "text-muted hover:text-foreground hover:bg-slate-100"
+            : "text-muted hover:text-foreground hover:bg-border-subtle"
         }`}
       >
         <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-success-light" />
@@ -64,7 +64,7 @@ export default function FilterBar({
         className={`touch-target flex items-center justify-center gap-1.5 rounded-xl py-2 px-1 text-xs font-black transition cursor-pointer select-none ${
           statusFilter === "occupied"
             ? "bg-danger text-white shadow-xs"
-            : "text-muted hover:text-foreground hover:bg-slate-100"
+            : "text-muted hover:text-foreground hover:bg-border-subtle"
         }`}
       >
         <Car className="h-3.5 w-3.5 shrink-0 text-danger-light" />

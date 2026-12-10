@@ -1,22 +1,24 @@
 {
-  "name": "VisionPark - Smart Parking",
+  "name": "VisionPark · RGIPT Smart Parking",
   "short_name": "VisionPark",
-  "description": "AI-Powered Smart Parking Occupancy System for RGIPT Campus",
+  "description": "Live 19-bay smart parking monitor for RGIPT Campus Courtyard behind Admin Building & RG Plaza.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#2563eb",
+  "background_color": "#f8f4ee",
+  "theme_color": "#6b442b",
   "icons": [
     {
-      "src": "/rgipt-logo.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "/rgipt-logo.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
-

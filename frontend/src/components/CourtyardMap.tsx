@@ -172,7 +172,7 @@ export default function CourtyardMap({
             <div className="absolute inset-y-0 left-[50%] w-[7%] bg-amber-400/50" />
             <div className="absolute inset-y-0 right-0 w-[43%] bg-sky-500/25" />
             <div
-              className="absolute top-0 bottom-0 bg-primary rounded-full shadow-xs transition-all duration-75"
+              className="absolute top-0 bottom-0 bg-[#1d4ed8] rounded-full shadow-xs transition-all duration-75"
               style={{
                 left: viewportThumbStyle.left,
                 width: viewportThumbStyle.width,
@@ -216,7 +216,7 @@ export default function CourtyardMap({
                 </span>
                 {!isFit && (
                   <span className="text-[8.5px] font-bold text-emerald-200/90 mt-1">
-                    Zone 1 · 7 Bays (P01–P07)
+                    Zone 1 (P01–P07)
                   </span>
                 )}
               </div>
@@ -290,11 +290,42 @@ export default function CourtyardMap({
             <div className="flex-[6] min-w-0 flex flex-col justify-between">
               {/* Courtyard Plaza / Steps Landmark Header above P19–P14 */}
               <div
-                className={`rounded-t-lg courtyard-plaza-surface border border-slate-500/80 flex items-center justify-center px-1 shadow-xs ${isFit ? "h-[16px]" : "h-[24px]"
+                className={`relative rounded-t-lg bg-slate-200 border border-slate-500/80 flex items-center justify-center px-1 shadow-xs overflow-hidden ${isFit ? "h-[18px]" : "h-[26px]"
                   }`}
               >
+                <svg
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 200 24"
+                  preserveAspectRatio="none"
+                >
+                  {/* Upper step band curving slightly downward in the middle */}
+                  <path
+                    d="M 0 0 L 200 0 L 200 4 Q 100 13 0 4 Z"
+                    fill="#94a3b8"
+                    fillOpacity="0.6"
+                  />
+                  <path
+                    d="M 0 4 Q 100 13 200 4"
+                    fill="none"
+                    stroke="#64748b"
+                    strokeWidth="2.2"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  {/* Lower straight horizontal step line */}
+                  <line
+                    x1="0"
+                    y1="18"
+                    x2="200"
+                    y2="18"
+                    stroke="#64748b"
+                    strokeWidth="2.2"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+
                 <span
-                  className={`font-black uppercase text-slate-900 bg-white/90 px-1.5 py-0.2 rounded ${isFit ? "text-[6.5px]" : "text-[8.5px] tracking-widest"
+                  className={`relative z-10 font-black uppercase text-slate-900 bg-white/95 px-1.5 py-0.2 rounded ${isFit ? "text-[6.5px]" : "text-[8.5px] tracking-widest"
                     }`}
                 >
                   {isFit ? "RG PLAZA" : "RG PLAZA · STEPS"}
@@ -347,11 +378,44 @@ export default function CourtyardMap({
             </div>
           </div>
 
-          {/* CONTINUOUS FRONT COURTYARD DRIVING APRON BASELINE */}
-          <div className="mt-2 pt-1.5 border-t-2 border-slate-500/70 flex items-center justify-between text-[8.5px] sm:text-[9.5px] font-black uppercase tracking-wider text-slate-700 px-1">
-            <span>← P01–P07 Front Apron</span>
-            <span className="text-slate-600 font-extrabold">Continuous Courtyard Baseline</span>
-            <span>P08–P13 Front Apron →</span>
+          {/* COURTYARD DRIVE AISLE FOR PARKING & EXITING */}
+          <div
+            aria-label="Courtyard Parking and Exit Drive Aisle"
+            className={`relative mt-1.5 rounded-b-lg rounded-t-xs bg-slate-600/85 border-t-2 border-dashed border-slate-200/80 flex flex-col justify-between overflow-hidden ${isFit ? "h-12 sm:h-13 px-1 pt-1 pb-2" : "h-[60px] px-1.5 pt-1.5 pb-2.5"
+              }`}
+          >
+            {/* Zone markers as clean label text on the upper side (no pill bg/padding) */}
+            <div className={`relative z-10 flex items-center ${isFit ? "gap-1" : "gap-1.5"}`}>
+              <div className="flex-[7] min-w-0 flex items-center justify-center">
+                <span
+                  className={`whitespace-nowrap text-white font-black uppercase tracking-wider drop-shadow-xs ${isFit ? "text-[8.5px] sm:text-[10px]" : "text-[11px]"
+                    }`}
+                >
+                  Zone 1 (P01–P07)
+                </span>
+              </div>
+
+              <div className="flex-[1] min-w-0" />
+
+              <div className="flex-[6] min-w-0 flex items-center justify-center">
+                <span
+                  className={`whitespace-nowrap text-white font-black uppercase tracking-wider drop-shadow-xs ${isFit ? "text-[8.5px] sm:text-[10px]" : "text-[11px]"
+                    }`}
+                >
+                  Zone 2 (P08–P19)
+                </span>
+              </div>
+            </div>
+
+            {/* Subtle long white guide strips along the drive aisle */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none mx-1 h-[2.5px]"
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0px, rgba(255, 255, 255, 0.78) 24px, transparent 24px, transparent 42px)",
+              }}
+            />
           </div>
         </div>
       </div>
@@ -369,7 +433,7 @@ export default function CourtyardMap({
           </span>
         </div>
         <span className="text-[10px] text-slate-500 font-semibold">
-          {isFit ? "All 19 bays fitted · Tap any bay" : "Swipe horizontally · Tap any bay"}
+          {isFit ? "Tap any bay" : "Swipe · Tap any bay"}
         </span>
       </div>
     </section>

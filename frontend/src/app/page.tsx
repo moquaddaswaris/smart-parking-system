@@ -11,6 +11,7 @@ import FilterBar from "@/components/FilterBar";
 import CourtyardMap from "@/components/CourtyardMap";
 import SlotDetailSheet from "@/components/SlotDetailSheet";
 import CampusInfoView from "@/components/CampusInfoView";
+import RgiptCampusBackdrop from "@/components/RgiptCampusBackdrop";
 
 import { Grid, Info } from "lucide-react";
 
@@ -63,7 +64,10 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="relative flex min-h-screen flex-col bg-background text-foreground overflow-x-clip">
+      {/* Interactive 3D & 2D RGIPT Architectural Campus Backdrop */}
+      <RgiptCampusBackdrop />
+
       {/* Top Mobile-First Header with Clear RGIPT Branding & Unified Live Sync */}
       <Header
         onRefresh={refresh}
@@ -75,7 +79,7 @@ export default function Home() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-4xl flex-1 px-3 py-3 pb-8 focus:outline-none sm:px-6 sm:py-5"
+        className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-3 py-3 pb-8 focus:outline-none sm:px-6 sm:py-5"
       >
         <div className="flex flex-col gap-3.5">
           {/* Smart Parking Dashboard Header with View Switcher at Top */}
@@ -85,7 +89,7 @@ export default function Home() {
                 RGIPT Smart Parking Dashboard
               </h1>
               <p className="text-xs sm:text-sm font-semibold text-muted">
-                19-Bay Courtyard · Zone 1 (P01–P07) · Zone 2 (6 Up / 6 Down)
+                19-Bay Courtyard · Zone 1: 7 (P01–P07) · Zone 2: 12 (6 Up / 6 Down)
               </p>
             </div>
 
@@ -102,11 +106,10 @@ export default function Home() {
                 aria-selected={activeTab === "slots"}
                 aria-controls="panel-slots"
                 onClick={() => setActiveTab("slots")}
-                className={`touch-target flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${
-                  activeTab === "slots"
-                    ? "bg-primary text-white shadow-xs"
-                    : "text-muted hover:text-foreground hover:bg-slate-50"
-                }`}
+                className={`touch-target flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${activeTab === "slots"
+                  ? "bg-primary text-white shadow-xs"
+                  : "text-muted hover:text-foreground hover:bg-border-subtle"
+                  }`}
               >
                 <Grid className="h-3.5 w-3.5" />
                 <span>Parking Slots</span>
@@ -119,11 +122,10 @@ export default function Home() {
                 aria-selected={activeTab === "info"}
                 aria-controls="panel-info"
                 onClick={() => setActiveTab("info")}
-                className={`touch-target flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${
-                  activeTab === "info"
-                    ? "bg-primary text-white shadow-xs"
-                    : "text-muted hover:text-foreground hover:bg-slate-50"
-                }`}
+                className={`touch-target flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${activeTab === "info"
+                  ? "bg-primary text-white shadow-xs"
+                  : "text-muted hover:text-foreground hover:bg-border-subtle"
+                  }`}
               >
                 <Info className="h-3.5 w-3.5" />
                 <span>Lot Info</span>
@@ -194,7 +196,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => handleToggleSave(savedSlotId)}
-                      className="touch-target rounded-lg border border-border bg-card hover:bg-slate-100 px-2.5 py-1 text-xs font-bold text-muted hover:text-foreground transition active:scale-95 cursor-pointer"
+                      className="touch-target rounded-lg border border-border bg-card hover:bg-border-subtle px-2.5 py-1 text-xs font-bold text-muted hover:text-foreground transition active:scale-95 cursor-pointer"
                       title="Leave Spot"
                     >
                       Leave
@@ -221,11 +223,11 @@ export default function Home() {
         </div>
       </main>
 
-      {/* Minimalist Footer with 95%+ very thin grey top border */}
-      <footer className="mt-auto py-3.5 px-3 sm:px-6 text-center bg-card/50">
-        <div className="w-[96%] max-w-5xl mx-auto h-[1px] bg-slate-300 mb-3.5" />
+      {/* Minimalist Footer with 95%+ very thin warm stone top border */}
+      <footer className="relative z-10 mt-auto py-3.5 px-3 sm:px-6 text-center bg-transparent">
+        <div className="w-[96%] max-w-5xl mx-auto h-[1px] bg-border mb-3.5" />
         <p className="text-xs font-bold text-foreground">
-          © {new Date().getFullYear()} Developed by S&amp;T RGIPT
+          <span className="text-[15px] font-black leading-none align-[-1px] mr-0.5">©</span> 2026 VisionPark · Developed by S&amp;T Council, RGIPT
         </p>
         <p className="mt-1 text-[11px] font-semibold text-muted">
           Moquaddas Waris · Jitesh Saagar · Arin Kumar

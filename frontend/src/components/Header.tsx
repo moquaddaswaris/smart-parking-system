@@ -15,29 +15,48 @@ export default function Header({
   lastSync,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-40 bg-card/98 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-t-2 border-primary/80 border-b border-border/50 bg-card/95 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(107,68,43,0.09)]">
       <div className="mx-auto flex h-14 sm:h-16 max-w-5xl items-center justify-between px-3.5 sm:px-6">
         {/* RGIPT Smart Parking Product Brand */}
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           {/* Clear, Enlarged Logo without outer white box or border */}
-          <div className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 flex items-center justify-center mt-1">
+          <div className="relative h-10 w-10 sm:h-11 sm:w-11 shrink-0 flex items-center justify-center">
             <Image
               src="/rgipt-logo.png"
               alt="RGIPT Logo"
-              width={48}
-              height={48}
+              width={44}
+              height={44}
+              sizes="44px"
               className="h-full w-full object-contain drop-shadow-2xs select-none"
               priority
+              fetchPriority="high"
             />
           </div>
 
-          <div className="min-w-0 truncate">
-            <span className="text-base sm:text-lg font-black tracking-tight text-foreground block truncate">
-              VisionPark
-            </span>
-            <p className="text-[11px] font-bold text-muted truncate">
-              RGIPT Smart Parking
-            </p>
+          <span
+            className="h-6 w-[1.5px] rounded-full bg-border/80 shrink-0"
+            aria-hidden="true"
+          />
+
+          <div className="flex items-center gap-1.5 min-w-0">
+            <Image
+              src="/visionpark-mark.png"
+              alt="VisionPark Logo"
+              width={32}
+              height={32}
+              sizes="32px"
+              className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 object-contain drop-shadow-2xs select-none"
+              priority
+              fetchPriority="high"
+            />
+            <div className="min-w-0 truncate leading-tight">
+              <span className="text-base sm:text-xl font-black tracking-tight text-foreground block truncate">
+                Vision<span className="text-primary">Park</span>
+              </span>
+              <p className="text-[11px] font-bold text-muted tracking-wide truncate">
+                RGIPT Smart Parking
+              </p>
+            </div>
           </div>
         </div>
 
@@ -49,10 +68,10 @@ export default function Header({
             disabled={isRefreshing}
             aria-label={isRefreshing ? "Refreshing live data" : "Tap to refresh parking status"}
             title="Tap to refresh live status"
-            className="touch-target flex items-center gap-1.5 sm:gap-2 rounded-full border border-slate-300 bg-white hover:bg-slate-50 px-2.5 sm:px-3 py-1.5 text-slate-800 shadow-2xs transition active:scale-95 disabled:opacity-60 cursor-pointer"
+            className="touch-target flex items-center gap-1.5 sm:gap-2 rounded-full border border-border bg-card hover:bg-border-subtle px-2.5 sm:px-3 py-1.5 text-foreground shadow-2xs transition active:scale-95 disabled:opacity-60 cursor-pointer"
           >
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-            <span className="font-mono text-[11px] sm:text-xs font-extrabold tabular-nums text-slate-800">
+            <span className="font-mono text-[11px] sm:text-xs font-extrabold tabular-nums text-foreground">
               {lastSync ? lastSync.split(" ")[1] || lastSync : "Syncing..."}
             </span>
             <RefreshCw
@@ -62,8 +81,6 @@ export default function Header({
           </button>
         </div>
       </div>
-      {/* Small subtle border instead of full 100% heavy edge-to-edge line */}
-      <div className="mx-auto w-36 sm:w-52 h-[1.5px] rounded-full bg-slate-200/80" />
     </header>
   );
 }

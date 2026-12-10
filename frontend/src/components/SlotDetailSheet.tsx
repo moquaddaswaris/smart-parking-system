@@ -71,7 +71,7 @@ export default function SlotDetailSheet({
         className="w-full max-w-md rounded-t-3xl sm:rounded-3xl border-2 border-border bg-card p-5 sm:p-6 shadow-2xl transition-transform animate-in slide-in-from-bottom sm:slide-in-from-bottom-4"
       >
         {/* Mobile handle indicator */}
-        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-300 sm:hidden" />
+        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-border sm:hidden" />
 
         {/* Header */}
         <div className="flex items-start justify-between">
@@ -129,7 +129,7 @@ export default function SlotDetailSheet({
 
         {/* Spatial Neighbors & Back-to-Back Pairing */}
         <div className="grid grid-cols-2 gap-2 mt-4">
-          <div className="bg-slate-50 rounded-xl p-3 border-2 border-slate-200">
+          <div className="bg-border-subtle rounded-xl p-3 border-2 border-border">
             <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
               Horizontal & Paired
             </span>
@@ -141,7 +141,7 @@ export default function SlotDetailSheet({
             </span>
           </div>
 
-          <div className="bg-slate-50 rounded-xl p-3 border-2 border-slate-200">
+          <div className="bg-border-subtle rounded-xl p-3 border-2 border-border">
             <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
               Bay Status
             </span>
@@ -156,19 +156,19 @@ export default function SlotDetailSheet({
 
         {/* Detected Vehicle Card (when Occupied) */}
         {occupied && (
-          <div className="mt-3 px-3.5 py-2.5 rounded-xl bg-slate-900 text-white flex items-center justify-between border border-slate-800 animate-in fade-in">
+          <div className="mt-3 px-3.5 py-2.5 rounded-xl bg-primary-light text-foreground flex items-center justify-between border-2 border-border animate-in fade-in">
             <div className="flex items-center gap-3">
               <div className="w-7 h-12 flex items-center justify-center">
                 <VerticalCarGraphic styleIdx={styleIdx} isFitMode={false} />
               </div>
               <div>
                 <span className="text-xs font-extrabold block">{vehicle.label}</span>
-                <span className="text-[10px] font-mono text-slate-400 block">
+                <span className="text-[10px] font-mono text-muted block">
                   AI Space Detection · Overlap Active
                 </span>
               </div>
             </div>
-            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700">
+            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-card text-primary border border-border">
               BAY {slotCode}
             </span>
           </div>
@@ -181,7 +181,7 @@ export default function SlotDetailSheet({
             onClick={() => onToggleSave(id)}
             className={`touch-target w-full flex items-center justify-center gap-2 rounded-xl py-2.5 px-4 text-xs font-black transition active:scale-95 cursor-pointer shadow-xs ${
               isSaved
-                ? "bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-300 hover:border-red-300"
+                ? "bg-border-subtle hover:bg-red-50 text-foreground hover:text-red-700 border border-border hover:border-red-300"
                 : "bg-primary hover:bg-primary-hover text-white shadow-2xs"
             }`}
           >
