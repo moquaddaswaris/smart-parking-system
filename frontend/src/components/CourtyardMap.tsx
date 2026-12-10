@@ -3,21 +3,19 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ParkingSlotData, SlotFilterStatus } from "@/types/parking";
 import ParkingBay from "./ParkingBay";
-import { Maximize2, MoveHorizontal, Ban, Bike } from "lucide-react";
+import { Maximize2, MoveHorizontal, Ban, Bike, MousePointerClick } from "lucide-react";
 
 interface CourtyardMapProps {
   slots: ParkingSlotData[];
-  selectedSlotId: number | null;
   savedSlotId?: number | null;
-  onSelectSlot: (slot: ParkingSlotData) => void;
+  onToggleSaveSlot: (slotId: number) => void;
   statusFilter: SlotFilterStatus;
 }
 
 export default function CourtyardMap({
   slots,
-  selectedSlotId,
   savedSlotId,
-  onSelectSlot,
+  onToggleSaveSlot,
   statusFilter,
 }: CourtyardMapProps) {
   const [horizontalMode, setHorizontalMode] = useState<"detail" | "fit">("fit");
@@ -99,6 +97,7 @@ export default function CourtyardMap({
 
   return (
     <section
+      id="courtyard-map"
       aria-label="Continuous Horizontal 19-Slot Courtyard Map"
       className="rounded-2xl bg-white p-2 sm:p-3 border-2 border-slate-200/90 shadow-xs space-y-2 text-slate-900"
     >
@@ -232,9 +231,8 @@ export default function CourtyardMap({
                     slot={slot}
                     isFitMode={isFit}
                     matchesFilter={matchesFilter(slot)}
-                    isSelected={selectedSlotId === slot.id}
                     isSaved={savedSlotId === slot.id}
-                    onSelect={onSelectSlot}
+                    onToggleSave={onToggleSaveSlot}
                   />
                 ))}
               </div>
@@ -345,9 +343,8 @@ export default function CourtyardMap({
                       slot={slot}
                       isFitMode={isFit}
                       matchesFilter={matchesFilter(slot)}
-                      isSelected={selectedSlotId === slot.id}
                       isSaved={savedSlotId === slot.id}
-                      onSelect={onSelectSlot}
+                      onToggleSave={onToggleSaveSlot}
                     />
                   ))}
                 </div>
@@ -368,9 +365,8 @@ export default function CourtyardMap({
                       slot={slot}
                       isFitMode={isFit}
                       matchesFilter={matchesFilter(slot)}
-                      isSelected={selectedSlotId === slot.id}
                       isSaved={savedSlotId === slot.id}
-                      onSelect={onSelectSlot}
+                      onToggleSave={onToggleSaveSlot}
                     />
                   ))}
                 </div>
@@ -420,22 +416,27 @@ export default function CourtyardMap({
         </div>
       </div>
 
-      {/* Legend & Hint Footer */}
-      <div className="flex items-center justify-between text-[11px] font-bold text-slate-700 px-1 pt-1 border-t border-slate-100">
-        <div className="flex items-center gap-3">
+        {/* Centered Legend Footer */}
+        <div className="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-1.5 text-xs font-bold text-slate-700 px-1 pt-2 border-t border-slate-100">
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-xs cv-bay-available inline-block" />
+            <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-available inline-block" />
             <span className="text-emerald-800 font-extrabold">Available</span>
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-xs cv-bay-occupied inline-block" />
+            <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-occupied inline-block" />
             <span className="text-red-700 font-extrabold">Occupied</span>
           </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-saved inline-block" />
+            <span className="text-[#1d4ed8] font-extrabold">Your Spot</span>
+          </span>
         </div>
-        <span className="text-[10px] text-slate-500 font-semibold">
-          {isFit ? "Tap any bay" : "Swipe · Tap any bay"}
-        </span>
-      </div>
-    </section>
-  );
+
+        {/* Double-Tap Instruction Attached Below Legends */}
+          <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-50/90 border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700">
+            <MousePointerClick className="h-4 w-4 text-[#6b442b] shrink-0" />
+            <span>Double tap to mark where you parked</span>
+          </div>
+        </section>
+        );
 }

@@ -57,7 +57,7 @@ export default function QuickStats({ stats, zoneName, slots = [] }: QuickStatsPr
         aria-label="19-slot spatial bar with 6 up and 6 down"
       >
         {/* Left 7 segments (Zone 1: P01–P07) */}
-        <div className="grid grid-cols-7 gap-[2px] h-6 flex-[7] rounded-l-md overflow-hidden bg-stone-200">
+        <div className="grid grid-cols-7 gap-[2px] h-6 flex-1 min-w-0 rounded-l-md overflow-hidden bg-stone-200">
           {zone1Slots.map((s) => (
             <span
               key={`bar-z1-${s.id}`}
@@ -80,7 +80,7 @@ export default function QuickStats({ stats, zoneName, slots = [] }: QuickStatsPr
         </div>
 
         {/* Right 12 segments: 6 Up and 6 Down (Zone 2: P08–P19) */}
-        <div className="flex flex-col gap-[2px] flex-[12]">
+        <div className="flex flex-col gap-[2px] flex-1 min-w-0">
           {/* Upper Row: 6 Up (P19 → P14) */}
           <div className="grid grid-cols-6 gap-[2px] h-[11px] rounded-tr-md overflow-hidden bg-stone-200">
             {zone2TopRow.map((s) => (

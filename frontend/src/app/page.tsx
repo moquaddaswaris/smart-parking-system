@@ -3,13 +3,12 @@
 import { useState, useEffect } from "react";
 import { useParkingStatus } from "@/hooks/useParkingStatus";
 import { useSlotFilter } from "@/hooks/useSlotFilter";
-import { ActiveTab, ParkingSlotData } from "@/types/parking";
+import { ActiveTab } from "@/types/parking";
 
 import Header from "@/components/Header";
 import QuickStats from "@/components/QuickStats";
 import FilterBar from "@/components/FilterBar";
 import CourtyardMap from "@/components/CourtyardMap";
-import SlotDetailSheet from "@/components/SlotDetailSheet";
 import CampusInfoView from "@/components/CampusInfoView";
 import RgiptCampusBackdrop from "@/components/RgiptCampusBackdrop";
 
@@ -31,9 +30,6 @@ export default function Home() {
 
   // Tab navigation state: 'slots' | 'info'
   const [activeTab, setActiveTab] = useState<ActiveTab>("slots");
-
-  // Slot detail sheet state
-  const [detailSlot, setDetailSlot] = useState<ParkingSlotData | null>(null);
 
   // Saved parking spot in localStorage for individual mobile driver convenience
   const [savedSlotId, setSavedSlotId] = useState<number | null>(null);
@@ -156,9 +152,8 @@ export default function Home() {
               {/* Visual 19-Slot Courtyard Map */}
               <CourtyardMap
                 slots={data?.slots || []}
-                selectedSlotId={detailSlot?.id || null}
                 savedSlotId={savedSlotId}
-                onSelectSlot={(slot) => setDetailSlot(slot)}
+                onToggleSaveSlot={handleToggleSave}
                 statusFilter={statusFilter}
               />
 
@@ -166,7 +161,7 @@ export default function Home() {
               {savedSlotId && (
                 <div className="flex items-center justify-between rounded-xl border border-border bg-card p-2.5 sm:p-3 shadow-2xs animate-in fade-in">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="flex h-8 w-11 sm:h-9 sm:w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-white font-mono text-xs sm:text-sm font-black tracking-tight shadow-2xs">
+                    <span className="flex h-8 w-11 sm:h-9 sm:w-12 shrink-0 items-center justify-center rounded-lg bg-[#1d4ed8] text-white font-mono text-xs sm:text-sm font-black tracking-tight shadow-2xs">
                       P{String(savedSlotId).padStart(2, "0")}
                     </span>
                     <div className="min-w-0 truncate">
@@ -182,12 +177,10 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => {
-                        const slot =
-                          data?.slots.find((s) => s.id === savedSlotId) || {
-                            id: savedSlotId,
-                            occupied: true,
-                          };
-                        setDetailSlot(slot);
+                        document.getElementById("courtyard-map")?.scrollIntoView({
+                          behavior: "smooth",
+                          block: "center",
+                        });
                       }}
                       className="touch-target rounded-lg bg-primary hover:bg-primary-hover px-2.5 py-1 text-xs font-black text-white shadow-2xs transition active:scale-95 cursor-pointer"
                     >
@@ -211,12 +204,13 @@ export default function Home() {
             <CampusInfoView
               savedSlotId={savedSlotId}
               onSelectSavedSlot={() => {
-                if (!data) return;
-                const found = data.slots.find((s) => s.id === savedSlotId);
-                if (found) {
-                  setDetailSlot(found);
-                  setActiveTab("slots");
-                }
+                setActiveTab("slots");
+                setTimeout(() => {
+                  document.getElementById("courtyard-map")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center",
+                  });
+                }, 80);
               }}
             />
           )}
@@ -233,14 +227,6 @@ export default function Home() {
           Moquaddas Waris · Jitesh Saagar · Arin Kumar
         </p>
       </footer>
-
-      {/* Slot Details Modal / Bottom Sheet */}
-      <SlotDetailSheet
-        slot={detailSlot}
-        onClose={() => setDetailSlot(null)}
-        isSaved={detailSlot ? savedSlotId === detailSlot.id : false}
-        onToggleSave={handleToggleSave}
-      />
     </div>
   );
 }

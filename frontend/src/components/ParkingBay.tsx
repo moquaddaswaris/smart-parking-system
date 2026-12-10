@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, MouseEvent } from "react";
 import { ParkingSlotData } from "@/types/parking";
 import { COURTYARD_TOPOLOGY, VEHICLE_STYLES } from "@/lib/courtyardTopology";
 
@@ -7,9 +8,8 @@ interface ParkingBayProps {
   slot: ParkingSlotData;
   isFitMode: boolean;
   matchesFilter: boolean;
-  isSelected: boolean;
   isSaved?: boolean;
-  onSelect: (slot: ParkingSlotData) => void;
+  onToggleSave: (slotId: number) => void;
 }
 
 export function VerticalCarGraphic({
@@ -49,20 +49,32 @@ export default function ParkingBay({
   slot,
   isFitMode,
   matchesFilter,
-  isSelected,
   isSaved = false,
-  onSelect,
+  onToggleSave,
 }: ParkingBayProps) {
   const { id, occupied } = slot;
+  const lastTapRef = useRef<number>(0);
+
   const topology = COURTYARD_TOPOLOGY[id];
   const code = topology?.code || `P${String(id).padStart(2, "0")}`;
   const styleIdx = topology?.styleIdx ?? (id % VEHICLE_STYLES.length);
 
+  // Supports reliable double-tap on both touchscreens and desktop mice, plus keyboard activation
+  const handleActivate = (e: MouseEvent<HTMLButtonElement>) => {
+    if (e.detail === 0) {
+      onToggleSave(id);
+      return;
+    }
+    const now = Date.now();
+    if (now - lastTapRef.current < 350) {
+      lastTapRef.current = 0;
+      onToggleSave(id);
+    } else {
+      lastTapRef.current = now;
+    }
+  };
+
   const dimClass = matchesFilter ? "opacity-100 scale-100" : "opacity-25 scale-[0.96]";
-  const selectedClass = isSelected
-    ? "ring-2 ring-sky-400 ring-offset-2 z-10"
-    : "";
-  const savedRingClass = "";
   const cvStyleClass = isSaved
     ? "cv-bay-saved"
     : occupied
@@ -81,9 +93,10 @@ export default function ParkingBay({
     return (
       <button
         type="button"
-        onClick={() => onSelect(slot)}
-        aria-label={`${code} ${isSaved ? "My Spot" : "Occupied"}`}
-        className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} ${selectedClass} ${savedRingClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
+        onClick={handleActivate}
+        aria-pressed={isSaved}
+        aria-label={`${code} ${isSaved ? "Your Spot" : "Occupied"} · Double tap to ${isSaved ? "unmark" : "mark"}`}
+        className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
       >
         <span className={badgeClass}>{badgeText}</span>
         <div className="flex-1 w-full flex items-center justify-center">
@@ -105,9 +118,10 @@ export default function ParkingBay({
   return (
     <button
       type="button"
-      onClick={() => onSelect(slot)}
-      aria-label={`${code} ${isSaved ? "My Spot" : "Available"}`}
-      className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} ${selectedClass} ${savedRingClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
+      onClick={handleActivate}
+      aria-pressed={isSaved}
+      aria-label={`${code} ${isSaved ? "Your Spot" : "Available"} · Double tap to ${isSaved ? "unmark" : "mark"}`}
+      className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
     >
       <span className={badgeClass}>{badgeText}</span>
       <div className="flex-1 w-full flex items-center justify-center">
