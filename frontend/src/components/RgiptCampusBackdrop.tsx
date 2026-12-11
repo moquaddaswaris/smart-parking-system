@@ -1,96 +1,8 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-
-type LandmarkKey = "rotunda" | "plaza" | "portal" | "crest";
-
-interface LandmarkInfo {
-  title: string;
-  subtitle: string;
-}
-
-const LANDMARK_DETAILS: Record<LandmarkKey, LandmarkInfo> = {
-  rotunda: {
-    title: "RGIPT Admin Rotunda",
-    subtitle: "Round Sandstone Dome & Central Pillars",
-  },
-  plaza: {
-    title: "RG Plaza Steps",
-    subtitle: "Terraced Steps & Courtyard Bushes",
-  },
-  portal: {
-    title: "Campus Archway",
-    subtitle: "Circular Window & Sky Arch",
-  },
-  crest: {
-    title: "RGIPT · Jais",
-    subtitle: "Campus Smart Parking",
-  },
-};
-
 export default function RgiptCampusBackdrop() {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const [activeLandmark, setActiveLandmark] = useState<LandmarkKey | null>(null);
-  const [crestAngle, setCrestAngle] = useState(0);
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionQuery.matches) return;
-
-    let rafId = 0;
-    let targetX = 0;
-    let targetY = 0;
-
-    const applyTilt = () => {
-      rafId = 0;
-      stage.style.setProperty("--tilt-x", `${targetX.toFixed(2)}deg`);
-      stage.style.setProperty("--tilt-y", `${targetY.toFixed(2)}deg`);
-    };
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      targetX = nx * 5.5;
-      targetY = ny * 4.5;
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(applyTilt);
-      }
-    };
-
-    const handlePointerLeave = () => {
-      targetX = 0;
-      targetY = 0;
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(applyTilt);
-      }
-    };
-
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    document.addEventListener("mouseleave", handlePointerLeave);
-
-    return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("mouseleave", handlePointerLeave);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  const toggleLandmark = (key: LandmarkKey) => {
-    setActiveLandmark((prev) => (prev === key ? null : key));
-    if (key === "crest") {
-      setCrestAngle((prev) => (prev + 45) % 360);
-    }
-  };
-
   return (
     <div
-      ref={stageRef}
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden rgipt-3d-stage select-none"
-      aria-label="RGIPT Campus Cartoon 3D and 2D Interactive Backdrop"
+      aria-hidden="true"
     >
       {/* Light Sunny Warm Ambient Wash */}
       <div
@@ -108,15 +20,13 @@ export default function RgiptCampusBackdrop() {
         className="absolute inset-x-[-18%] bottom-0 h-[42vh] rgipt-floor-grid opacity-65"
       />
 
-      {/* 3D INTERACTIVE CARTOON LAYER */}
-      <div aria-hidden="true" className="absolute inset-0 rgipt-3d-plane">
+      {/* STATIC 3D CARTOON LAYER */}
+      <div className="absolute inset-0 rgipt-3d-plane">
         {/* TOP-RIGHT: Cartoon 3D Round RGIPT Admin Building with Top-Center & Front Hollow Cavity */}
         <div
-          className={`absolute -right-11 sm:-right-1 lg:right-2 top-20 sm:top-24 motion-safe:transition-transform motion-safe:duration-500 ease-out ${
-            activeLandmark === "rotunda" ? "scale-105 opacity-95" : "opacity-85 sm:opacity-90"
-          }`}
+          className="absolute -right-11 sm:-right-1 lg:right-2 top-20 sm:top-24 opacity-85 sm:opacity-90"
           style={{
-            transform: `translate3d(0, 0, ${activeLandmark === "rotunda" ? "50px" : "22px"}) rotateY(-8deg) rotateX(4deg)`,
+            transform: "translate3d(0, 0, 22px) rotateY(-8deg) rotateX(4deg)",
           }}
         >
           <svg
@@ -324,10 +234,9 @@ export default function RgiptCampusBackdrop() {
 
         {/* BOTTOM-LEFT: Cartoon 3D RG Plaza Steps & Puffy Bushes */}
         <div
-          className={`absolute -left-6 sm:left-5 lg:left-8 bottom-14 sm:bottom-18 motion-safe:transition-transform motion-safe:duration-500 ease-out ${activeLandmark === "plaza" ? "scale-105 opacity-95" : "opacity-80 sm:opacity-90"
-            }`}
+          className="absolute -left-6 sm:left-5 lg:left-8 bottom-14 sm:bottom-18 opacity-80 sm:opacity-90"
           style={{
-            transform: `translate3d(0, 0, ${activeLandmark === "plaza" ? "44px" : "18px"}) rotateY(12deg) rotateX(6deg)`,
+            transform: "translate3d(0, 0, 18px) rotateY(12deg) rotateX(6deg)",
           }}
         >
           <svg
@@ -371,10 +280,9 @@ export default function RgiptCampusBackdrop() {
 
         {/* UPPER-LEFT: Playful Cartoon 3D Round RGIPT Coin Crest */}
         <div
-          className={`hidden md:block absolute left-8 lg:left-14 top-28 motion-safe:transition-transform motion-safe:duration-500 ease-out ${activeLandmark === "crest" ? "opacity-95 scale-110" : "opacity-80"
-            }`}
+          className="hidden md:block absolute left-8 lg:left-14 top-28 opacity-80"
           style={{
-            transform: `translate3d(0, 0, ${activeLandmark === "crest" ? "36px" : "14px"}) rotate(${crestAngle}deg)`,
+            transform: "translate3d(0, 0, 14px)",
           }}
         >
           <div className="w-20 h-20 rounded-full border-[3px] border-[#5c3b24] bg-gradient-to-br from-[#fff5e4] to-[#ecd2ab] shadow-[4px_5px_0_rgba(92,59,36,0.18)] flex flex-col items-center justify-center">
@@ -391,10 +299,9 @@ export default function RgiptCampusBackdrop() {
 
         {/* LOWER-RIGHT: Cartoon Circular Window Archway */}
         <div
-          className={`hidden md:flex absolute right-10 lg:right-16 bottom-24 motion-safe:transition-transform motion-safe:duration-500 ease-out items-center justify-center ${activeLandmark === "portal" ? "scale-110 opacity-95" : "opacity-80"
-            }`}
+          className="hidden md:flex absolute right-10 lg:right-16 bottom-24 opacity-80 items-center justify-center"
           style={{
-            transform: `translate3d(0, 0, ${activeLandmark === "portal" ? "40px" : "16px"}) rotateY(-10deg)`,
+            transform: "translate3d(0, 0, 16px) rotateY(-10deg)",
           }}
         >
           <div className="w-24 h-28 rounded-t-3xl rounded-b-xl border-[3px] border-[#5c3b24] bg-gradient-to-b from-[#fae7cb] to-[#dfc095] shadow-[4px_5px_0_rgba(92,59,36,0.18)] flex items-center justify-center">
@@ -404,92 +311,6 @@ export default function RgiptCampusBackdrop() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* 2D INTERACTIVE CAMPUS LANDMARK NODES (Wide Desktop Gutters with Zero Card Overlap) */}
-      <div className="hidden xl:block">
-        {/* Top-Left 2D Interactive Crest Node */}
-        <button
-          type="button"
-          onClick={() => toggleLandmark("crest")}
-          aria-label="Interact with RGIPT Crest"
-          aria-pressed={activeLandmark === "crest"}
-          className={`pointer-events-auto absolute left-5 top-20 flex items-center gap-2 rounded-full border-2 px-2.5 py-1.5 text-[10px] font-black tracking-wide shadow-[2px_3px_0_rgba(92,59,36,0.16)] motion-safe:transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer ${activeLandmark === "crest"
-            ? "bg-primary text-white border-[#4a2e1b]"
-            : "bg-card text-foreground border-[#5c3b24]/70 hover:border-primary"
-            }`}
-        >
-          <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-            <circle cx="12" cy="12" r="9" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          <span>RGIPT</span>
-        </button>
-
-        {/* Bottom-Left 2D Interactive Plaza Steps Node */}
-        <button
-          type="button"
-          onClick={() => toggleLandmark("plaza")}
-          aria-label="Highlight RG Plaza Terraced Steps"
-          aria-pressed={activeLandmark === "plaza"}
-          className={`pointer-events-auto absolute left-5 bottom-16 flex items-center gap-2 rounded-full border-2 px-2.5 py-1.5 text-[10px] font-black tracking-wide shadow-[2px_3px_0_rgba(92,59,36,0.16)] motion-safe:transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer ${activeLandmark === "plaza"
-            ? "bg-primary text-white border-[#4a2e1b]"
-            : "bg-card text-foreground border-[#5c3b24]/70 hover:border-primary"
-            }`}
-        >
-          <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-            <path d="M3 19h18M5 15h14M7 11h10M9 7h6" />
-          </svg>
-          <span>RG Plaza</span>
-        </button>
-
-        {/* Top-Right 2D Interactive Rotunda Node */}
-        <button
-          type="button"
-          onClick={() => toggleLandmark("rotunda")}
-          aria-label="Highlight RGIPT Admin Rotunda"
-          aria-pressed={activeLandmark === "rotunda"}
-          className={`pointer-events-auto absolute right-5 top-20 flex items-center gap-2 rounded-full border-2 px-2.5 py-1.5 text-[10px] font-black tracking-wide shadow-[2px_3px_0_rgba(92,59,36,0.16)] motion-safe:transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer ${activeLandmark === "rotunda"
-            ? "bg-primary text-white border-[#4a2e1b]"
-            : "bg-card text-foreground border-[#5c3b24]/70 hover:border-primary"
-            }`}
-        >
-          <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-            <path d="M4 20h16V8c0-3-4-4-8-4s-8 1-8 4v12Z" />
-            <path d="M10 10v10M14 10v10" />
-          </svg>
-          <span>Rotunda</span>
-        </button>
-
-        {/* Bottom-Right 2D Interactive Circular Portal Node */}
-        <button
-          type="button"
-          onClick={() => toggleLandmark("portal")}
-          aria-label="Highlight RGIPT Circular Archway"
-          aria-pressed={activeLandmark === "portal"}
-          className={`pointer-events-auto absolute right-5 bottom-16 flex items-center gap-2 rounded-full border-2 px-2.5 py-1.5 text-[10px] font-black tracking-wide shadow-[2px_3px_0_rgba(92,59,36,0.16)] motion-safe:transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer ${activeLandmark === "portal"
-            ? "bg-primary text-white border-[#4a2e1b]"
-            : "bg-card text-foreground border-[#5c3b24]/70 hover:border-primary"
-            }`}
-        >
-          <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-            <rect x="5" y="4" width="14" height="16" rx="3" />
-            <circle cx="12" cy="12" r="4" />
-          </svg>
-          <span>Archway</span>
-        </button>
-
-        {/* Compact Cartoon Callout Pill */}
-        {activeLandmark && (
-          <div className="pointer-events-auto fixed bottom-4 left-5 z-20 rounded-xl border-2 border-[#5c3b24]/75 bg-card/95 px-3 py-2 shadow-[3px_4px_0_rgba(92,59,36,0.18)] backdrop-blur-sm">
-            <p className="text-[11px] font-black text-foreground">
-              {LANDMARK_DETAILS[activeLandmark].title}
-            </p>
-            <p className="text-[10px] font-semibold text-muted">
-              {LANDMARK_DETAILS[activeLandmark].subtitle}
-            </p>
-          </div>
-        )}
       </div>
     </div>
   );

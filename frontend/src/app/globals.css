@@ -248,14 +248,6 @@ body {
 
 .rgipt-3d-plane {
   transform-style: preserve-3d;
-  will-change: transform;
-  transform: rotateX(calc(var(--tilt-y, 0deg) * -1)) rotateY(var(--tilt-x, 0deg));
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .rgipt-3d-plane {
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
 }
 
 .rgipt-floor-grid {
@@ -266,14 +258,4 @@ body {
   transform: perspective(680px) rotateX(64deg) translateY(20%);
   transform-origin: center bottom;
   mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75) 10%, transparent 92%);
-}
-
-.rgipt-pillar-3d {
-  background: linear-gradient(
-    90deg,
-    #b68d66 0%,
-    #e9d6be 34%,
-    #d6b692 68%,
-    #9c7350 100%
-  );
 }

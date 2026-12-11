@@ -20,7 +20,7 @@ export function VerticalCarGraphic({
   isFitMode: boolean;
 }) {
   const car = VEHICLE_STYLES[styleIdx % VEHICLE_STYLES.length];
-  const sizeClass = isFitMode ? "w-[15px] h-[30px]" : "w-[28px] h-[56px]";
+  const sizeClass = isFitMode ? "w-[15px] h-[30px]" : "w-[32px] h-[62px] sm:w-[34px] sm:h-[66px]";
 
   return (
     <svg
@@ -83,12 +83,12 @@ export default function ParkingBay({
 
   if (occupied) {
     const badgeText = isSaved
-      ? (isFitMode ? code : `${code}: SPOT`)
-      : (isFitMode ? code : `${code}: BUSY`);
+      ? (isFitMode ? code : `${code} · SPOT`)
+      : (isFitMode ? code : `${code} · BUSY`);
     const badgeColorClass = isSaved ? "bg-[#1d4ed8] text-white" : "bg-[#dc2626] text-white";
     const badgeClass = isFitMode
       ? `w-full text-center py-0.5 rounded-xs ${badgeColorClass} font-mono text-[9px] sm:text-[10px] font-black leading-tight tracking-tight shadow-xs`
-      : `w-full text-center py-0.5 px-0.5 rounded-xs ${badgeColorClass} font-mono text-[11px] sm:text-[12px] font-black leading-tight tracking-tight shadow-xs truncate`;
+      : `w-full text-center py-0.5 px-1 rounded-xs ${badgeColorClass} font-mono text-[10.5px] sm:text-[11px] font-black leading-tight tracking-tight shadow-xs truncate`;
 
     return (
       <button
@@ -99,21 +99,32 @@ export default function ParkingBay({
         className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
       >
         <span className={badgeClass}>{badgeText}</span>
+        {!isFitMode && (
+          <span
+            aria-hidden="true"
+            className="w-[72%] h-[2px] rounded-full bg-slate-700/25 mt-1 shrink-0"
+          />
+        )}
         <div className="flex-1 w-full flex items-center justify-center">
           <VerticalCarGraphic styleIdx={styleIdx} isFitMode={isFitMode} />
         </div>
+        {isSaved && !isFitMode && (
+          <span className="mb-0.5 rounded-full bg-[#1d4ed8] px-1.5 py-[1px] text-[8px] font-black uppercase tracking-wider text-white shadow-xs">
+            Your Car
+          </span>
+        )}
       </button>
     );
   }
 
   // Not occupied (or occupied detection pending)
   const badgeText = isSaved
-    ? (isFitMode ? code : `${code}: SPOT`)
-    : (isFitMode ? code : `${code}: FREE`);
+    ? (isFitMode ? code : `${code} · SPOT`)
+    : (isFitMode ? code : `${code} · FREE`);
   const badgeColorClass = isSaved ? "bg-[#1d4ed8] text-white" : "bg-[#16a34a] text-white";
   const badgeClass = isFitMode
     ? `w-full text-center py-0.5 rounded-xs ${badgeColorClass} font-mono text-[9px] sm:text-[10px] font-black leading-tight tracking-tight shadow-xs`
-    : `w-full text-center py-0.5 px-0.5 rounded-xs ${badgeColorClass} font-mono text-[11px] sm:text-[12px] font-black leading-tight tracking-tight shadow-xs truncate`;
+    : `w-full text-center py-0.5 px-1 rounded-xs ${badgeColorClass} font-mono text-[10.5px] sm:text-[11px] font-black leading-tight tracking-tight shadow-xs truncate`;
 
   return (
     <button
@@ -124,11 +135,17 @@ export default function ParkingBay({
       className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
     >
       <span className={badgeClass}>{badgeText}</span>
+      {!isFitMode && (
+        <span
+          aria-hidden="true"
+          className="w-[72%] h-[2px] rounded-full bg-slate-700/20 mt-1 shrink-0"
+        />
+      )}
       <div className="flex-1 w-full flex items-center justify-center">
         {isSaved ? (
           <span
             className={`font-sans font-black uppercase text-[#1d4ed8] tracking-tight whitespace-nowrap leading-none -rotate-90 ${
-              isFitMode ? "text-[8.5px] sm:text-[9.5px]" : "text-[10.5px] sm:text-[11.5px]"
+              isFitMode ? "text-[8.5px] sm:text-[9.5px]" : "text-[11px] sm:text-[12px]"
             }`}
           >
             MY SPOT
