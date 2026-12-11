@@ -723,21 +723,21 @@ export default function CourtyardMap({
               {!isFit && (
                 <div className="relative z-10 grid grid-cols-3 items-center px-0.5">
                   <div className="justify-self-start">
-                    <span className="inline-flex items-center rounded bg-slate-800/85 border border-slate-300/35 px-2 py-0.5 text-[10px] font-black tracking-wide text-slate-100 shadow-2xs">
-                      F-Block
-                    </span>
+                      <span className="inline-flex items-center rounded bg-slate-800/85 border border-slate-300/35 px-2 py-0.5 text-[10px] font-black tracking-wide text-slate-100 shadow-2xs">
+                        F-Block
+                      </span>
                   </div>
 
                   <div className="justify-self-center">
-                    <span className="inline-flex items-center rounded bg-slate-800/85 border border-slate-300/35 px-2 py-0.5 text-[10px] font-black tracking-wide text-slate-100 shadow-2xs">
-                      G-Block
-                    </span>
+                      <span className="inline-flex items-center rounded bg-slate-800/85 border border-slate-300/35 px-2 py-0.5 text-[10px] font-black tracking-wide text-slate-100 shadow-2xs">
+                        G-Block
+                      </span>
                   </div>
 
                   <div className="justify-self-end">
-                    <span className="inline-flex items-center rounded bg-slate-800/85 border border-slate-300/35 px-2 py-0.5 text-[10px] font-black tracking-wide text-slate-100 shadow-2xs">
-                      H-Block
-                    </span>
+                      <span className="inline-flex items-center rounded bg-slate-800/85 border border-slate-300/35 px-2 py-0.5 text-[10px] font-black tracking-wide text-slate-100 shadow-2xs">
+                        H-Block
+                      </span>
                   </div>
                 </div>
               )}
@@ -746,27 +746,27 @@ export default function CourtyardMap({
         </div>
       </div>
 
-        {/* Centered Legend Footer */}
-        <div className="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-1.5 text-xs font-bold text-slate-700 px-1 pt-2 border-t border-slate-100">
-          <span className="flex items-center gap-1.5">
-            <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-available inline-block" />
-            <span className="text-emerald-800 font-extrabold">Available</span>
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-occupied inline-block" />
-            <span className="text-red-700 font-extrabold">Occupied</span>
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-saved inline-block" />
-            <span className="text-[#1d4ed8] font-extrabold">Your Spot</span>
-          </span>
-        </div>
+      {/* Centered Legend Footer */}
+      <div className="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-1.5 text-xs font-bold text-slate-700 px-1 pt-2 border-t border-slate-100">
+        <span className="flex items-center gap-1.5">
+          <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-available inline-block" />
+          <span className="text-emerald-800 font-extrabold">Available</span>
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-occupied inline-block" />
+          <span className="text-red-700 font-extrabold">Occupied</span>
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-saved inline-block" />
+          <span className="text-[#1d4ed8] font-extrabold">Your Spot</span>
+        </span>
+      </div>
 
-        {/* Double-Tap Instruction Attached Below Legends */}
-          <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-50/90 border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700">
-            <MousePointerClick className="h-4 w-4 text-[#6b442b] shrink-0" />
-            <span>Double tap to mark where you parked</span>
-          </div>
-        </section>
-        );
+      {/* Double-Tap Instruction Attached Below Legends */}
+      <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-50/90 border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700">
+        <MousePointerClick className="h-4 w-4 text-[#6b442b] shrink-0" />
+        <span>Double tap to mark where you parked</span>
+      </div>
+    </section>
+  );
 }
