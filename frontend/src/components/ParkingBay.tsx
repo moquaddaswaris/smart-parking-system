@@ -81,85 +81,67 @@ export default function ParkingBay({
       ? "cv-bay-occupied"
       : "cv-bay-available";
 
-  if (occupied) {
-    const badgeText = isSaved
-      ? (isFitMode ? code : `${code} · SPOT`)
-      : (isFitMode ? code : `${code} · BUSY`);
-    const badgeColorClass = isSaved ? "bg-[#1d4ed8] text-white" : "bg-[#dc2626] text-white";
-    const badgeClass = isFitMode
-      ? `w-full text-center py-0.5 rounded-xs ${badgeColorClass} font-mono text-[9px] sm:text-[10px] font-black leading-tight tracking-tight shadow-xs`
-      : `w-full text-center py-0.5 px-1 rounded-xs ${badgeColorClass} font-mono text-[10.5px] sm:text-[11px] font-black leading-tight tracking-tight shadow-xs truncate`;
+  const badgeColorClass = isSaved
+    ? "bg-[#1d4ed8] text-white"
+    : occupied
+      ? "bg-[#dc2626] text-white"
+      : "bg-[#16a34a] text-white";
 
-    return (
-      <button
-        type="button"
-        onClick={handleActivate}
-        aria-pressed={isSaved}
-        aria-label={`${code} ${isSaved ? "Your Spot" : "Occupied"} · Double tap to ${isSaved ? "unmark" : "mark"}`}
-        className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
-      >
-        <span className={badgeClass}>{badgeText}</span>
-        {!isFitMode && (
-          <span
-            aria-hidden="true"
-            className="w-[72%] h-[2px] rounded-full bg-slate-700/25 mt-1 shrink-0"
-          />
-        )}
-        <div className="flex-1 w-full flex items-center justify-center">
-          <VerticalCarGraphic styleIdx={styleIdx} isFitMode={isFitMode} />
-        </div>
-        {isSaved && !isFitMode && (
-          <span className="mb-0.5 rounded-full bg-[#1d4ed8] px-1.5 py-[1px] text-[8px] font-black uppercase tracking-wider text-white shadow-xs">
-            Your Car
-          </span>
-        )}
-      </button>
-    );
-  }
-
-  // Not occupied (or occupied detection pending)
-  const badgeText = isSaved
-    ? (isFitMode ? code : `${code} · SPOT`)
-    : (isFitMode ? code : `${code} · FREE`);
-  const badgeColorClass = isSaved ? "bg-[#1d4ed8] text-white" : "bg-[#16a34a] text-white";
-  const badgeClass = isFitMode
-    ? `w-full text-center py-0.5 rounded-xs ${badgeColorClass} font-mono text-[9px] sm:text-[10px] font-black leading-tight tracking-tight shadow-xs`
-    : `w-full text-center py-0.5 px-1 rounded-xs ${badgeColorClass} font-mono text-[10.5px] sm:text-[11px] font-black leading-tight tracking-tight shadow-xs truncate`;
+  const stateLabel = isSaved ? "Your Spot" : occupied ? "Occupied" : "Available";
 
   return (
     <button
       type="button"
       onClick={handleActivate}
       aria-pressed={isSaved}
-      aria-label={`${code} ${isSaved ? "Your Spot" : "Available"} · Double tap to ${isSaved ? "unmark" : "mark"}`}
+      aria-label={`${code} ${stateLabel} · Double tap to ${isSaved ? "unmark" : "mark"}`}
       className={`h-full w-full rounded-md ${cvStyleClass} ${dimClass} p-0.5 flex flex-col items-center justify-between transition-all duration-150 cursor-pointer overflow-hidden active:scale-95 relative`}
     >
-      <span className={badgeClass}>{badgeText}</span>
-      {!isFitMode && (
-        <span
-          aria-hidden="true"
-          className="w-[72%] h-[2px] rounded-full bg-slate-700/20 mt-1 shrink-0"
-        />
-      )}
-      <div className="flex-1 w-full flex items-center justify-center">
-        {isSaved ? (
+      {/* Top wheel-stop or saved-car tag */}
+      {occupied && isSaved && !isFitMode ? (
+        <span className="mt-0.5 rounded-full bg-[#1d4ed8] px-1.5 py-[1px] text-[7.5px] font-black uppercase tracking-wider text-white shadow-xs shrink-0">
+          Your Car
+        </span>
+      ) : (
+        !isFitMode && (
           <span
-            className={`font-sans font-black uppercase text-[#1d4ed8] tracking-tight whitespace-nowrap leading-none -rotate-90 ${
-              isFitMode ? "text-[8.5px] sm:text-[9.5px]" : "text-[11px] sm:text-[12px]"
+            aria-hidden="true"
+            className={`w-[72%] h-[2px] rounded-full mt-1 shrink-0 ${
+              occupied ? "bg-slate-700/25" : "bg-slate-700/20"
             }`}
-          >
-            MY SPOT
-          </span>
+          />
+        )
+      )}
+
+      {/* Center slot content */}
+      <div className="flex-1 w-full min-h-0 flex items-center justify-center">
+        {occupied ? (
+          <VerticalCarGraphic styleIdx={styleIdx} isFitMode={isFitMode} />
         ) : (
           <span
-            className={`font-sans font-black uppercase tracking-tight text-emerald-950 whitespace-nowrap leading-none -rotate-90 ${
-              isFitMode ? "text-[9.5px] sm:text-[10.5px]" : "text-[11.5px] sm:text-[12.5px]"
+            className={`font-sans font-black uppercase tracking-tight whitespace-nowrap leading-none [writing-mode:vertical-rl] rotate-180 ${
+              isSaved ? "text-[#1d4ed8]" : "text-emerald-950"
+            } ${
+              isFitMode
+                ? "text-[8px] sm:text-[9px]"
+                : "text-[11px] sm:text-[12px]"
             }`}
           >
-            FREE
+            {isSaved ? "MY SPOT" : "FREE"}
           </span>
         )}
       </div>
+
+      {/* Horizontal parking number anchored at the bottom of the slot */}
+      <span
+        className={`w-full shrink-0 text-center rounded-xs ${badgeColorClass} font-mono font-black leading-tight tracking-tighter sm:tracking-tight shadow-xs whitespace-nowrap ${
+          isFitMode
+            ? "py-[2px] text-[8px] sm:text-[9.5px]"
+            : "py-0.5 px-1 text-[10.5px] sm:text-[11px]"
+        }`}
+      >
+        {code}
+      </span>
     </button>
   );
 }

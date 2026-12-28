@@ -10,6 +10,8 @@ export default function RgiptCampusBackdrop() {
     plinthRight: `${uid}-plinth-right`,
     sky: `${uid}-sky`,
     glass: `${uid}-glass`,
+    landHalo: `${uid}-land-halo`,
+    landBase: `${uid}-land-base`,
     shadow: `${uid}-shadow`,
   };
 
@@ -31,7 +33,7 @@ export default function RgiptCampusBackdrop() {
       <div className="absolute -right-12 top-16 w-60 opacity-30 sm:-right-4 sm:top-20 sm:w-80 sm:opacity-45 lg:right-2 lg:top-18 lg:w-[370px] lg:opacity-75 xl:right-6 xl:w-[440px]">
         <svg
           className="h-auto w-full"
-          viewBox="0 0 280 200"
+          viewBox="0 0 280 220"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           focusable="false"
@@ -68,15 +70,46 @@ export default function RgiptCampusBackdrop() {
               <stop offset="0%" stopColor="#5293A0" />
               <stop offset="100%" stopColor="#356A75" />
             </linearGradient>
+            <radialGradient id={ids.landHalo} cx="50%" cy="48%" r="50%">
+              <stop offset="0%" stopColor="#B8C89E" stopOpacity="0.62" />
+              <stop offset="55%" stopColor="#D8CFB8" stopOpacity="0.38" />
+              <stop offset="100%" stopColor="#F8F4EE" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id={ids.landBase} x1="140" y1="168" x2="140" y2="196" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#F2E4CC" />
+              <stop offset="55%" stopColor="#E1CCB0" />
+              <stop offset="100%" stopColor="#CBB290" stopOpacity="0.65" />
+            </linearGradient>
             <radialGradient id={ids.shadow} cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#6B472E" stopOpacity="0.24" />
-              <stop offset="70%" stopColor="#6B472E" stopOpacity="0.1" />
+              <stop offset="0%" stopColor="#6B472E" stopOpacity="0.26" />
+              <stop offset="70%" stopColor="#6B472E" stopOpacity="0.11" />
               <stop offset="100%" stopColor="#6B472E" stopOpacity="0" />
             </radialGradient>
           </defs>
 
+          {/* Soft Ground / Land Base Beneath Building */}
+          <ellipse cx="140" cy="189" rx="138" ry="25" fill={`url(#${ids.landHalo})`} />
+          <ellipse
+            cx="140"
+            cy="181"
+            rx="126"
+            ry="14.5"
+            fill={`url(#${ids.landBase})`}
+            stroke="#6B472E"
+            strokeOpacity="0.28"
+            strokeWidth="1.2"
+          />
+          {/* Subtle Lawn Border Accent Along Front Ground Curve */}
+          <path
+            d="M22 183 C56 196 224 196 258 183"
+            stroke="#7B9B63"
+            strokeOpacity="0.45"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+
           {/* Soft Ground Contact Shadow */}
-          <ellipse cx="140" cy="182" rx="122" ry="13" fill={`url(#${ids.shadow})`} />
+          <ellipse cx="140" cy="179" rx="118" ry="10.5" fill={`url(#${ids.shadow})`} />
 
           {/* Hollow Central Courtyard & Recessed Portico */}
           <g>
