@@ -239,23 +239,3 @@ body {
 .cv-detect-flash {
   animation: cvDetectPulse 0.95s ease-out;
 }
-
-/* 3D Perspective Stage & Architectural Backdrop Utilities */
-.rgipt-3d-stage {
-  perspective: 1100px;
-  perspective-origin: 50% 45%;
-}
-
-.rgipt-3d-plane {
-  transform-style: preserve-3d;
-}
-
-.rgipt-floor-grid {
-  background-image:
-    linear-gradient(to right, rgba(107, 68, 43, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(107, 68, 43, 0.14) 1px, transparent 1px);
-  background-size: 46px 46px;
-  transform: perspective(680px) rotateX(64deg) translateY(20%);
-  transform-origin: center bottom;
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75) 10%, transparent 92%);
-}

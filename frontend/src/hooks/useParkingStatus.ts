@@ -151,6 +151,8 @@ export function useParkingStatus() {
     } catch {
       if (!wsConnectedRef.current && isMountedRef.current) {
         setIsLive(false);
+        setIsConnecting(false);
+        setConnectionError("Unable to reach parking server");
       }
       return false;
     }
@@ -217,6 +219,7 @@ export function useParkingStatus() {
         ws.onclose = () => {
           if (!isMountedRef.current) return;
           wsConnectedRef.current = false;
+          setIsLive(false);
           // Reconnect to localhost WebSocket after 3s
           wsReconnectTimeout = setTimeout(() => {
             if (isMountedRef.current) connectWebSocket();

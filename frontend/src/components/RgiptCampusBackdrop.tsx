@@ -1,316 +1,265 @@
+import { useId } from "react";
+
 export default function RgiptCampusBackdrop() {
+  const uid = useId().replace(/:/g, "");
+  const ids = {
+    drumLeft: `${uid}-drum-left`,
+    drumRight: `${uid}-drum-right`,
+    drumCrown: `${uid}-drum-crown`,
+    plinthLeft: `${uid}-plinth-left`,
+    plinthRight: `${uid}-plinth-right`,
+    sky: `${uid}-sky`,
+    glass: `${uid}-glass`,
+    shadow: `${uid}-shadow`,
+  };
+
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden rgipt-3d-stage select-none"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
       aria-hidden="true"
     >
-      {/* Light Sunny Warm Ambient Wash */}
+      {/* Subtle Warm Ambient Highlight Behind Building */}
       <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-75"
+        className="absolute -right-24 top-2 h-96 w-96 sm:h-[480px] sm:w-[480px] rounded-full opacity-55"
         style={{
-          backgroundImage:
-            "radial-gradient(circle at 84% 16%, rgba(247, 228, 198, 0.45), transparent 45%), radial-gradient(circle at 14% 84%, rgba(212, 122, 94, 0.14), transparent 45%)",
+          background:
+            "radial-gradient(circle, rgba(247, 228, 198, 0.55) 0%, rgba(247, 228, 198, 0) 70%)",
         }}
       />
 
-      {/* 3D Perspective Floor Grid */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-[-18%] bottom-0 h-[42vh] rgipt-floor-grid opacity-65"
-      />
-
-      {/* STATIC 3D CARTOON LAYER */}
-      <div className="absolute inset-0 rgipt-3d-plane">
-        {/* TOP-RIGHT: Cartoon 3D Round RGIPT Admin Building with Top-Center & Front Hollow Cavity */}
-        <div
-          className="absolute -right-11 sm:-right-1 lg:right-2 top-20 sm:top-24 opacity-85 sm:opacity-90"
-          style={{
-            transform: "translate3d(0, 0, 22px) rotateY(-8deg) rotateX(4deg)",
-          }}
+      {/* Optimized 3D Round RGIPT Admin Building */}
+      <div className="absolute -right-12 top-16 w-60 opacity-30 sm:-right-4 sm:top-20 sm:w-80 sm:opacity-45 lg:right-2 lg:top-18 lg:w-[370px] lg:opacity-75 xl:right-6 xl:w-[440px]">
+        <svg
+          className="h-auto w-full"
+          viewBox="0 0 280 200"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          focusable="false"
         >
-          <svg
-            className="w-56 h-44 sm:w-72 sm:h-52 drop-shadow-[5px_7px_0px_rgba(92,59,36,0.16)]"
-            viewBox="0 0 280 205"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {/* Fluffy Cartoon Sky Clouds Behind Building */}
-            <g opacity="0.88">
-              <path
-                d="M22 42 C22 33 32 28 40 32 C44 24 58 25 61 34 C68 34 72 42 68 48 L24 48 C21 48 20 44 22 42 Z"
-                fill="#FFFFFF"
-                stroke="#C9B199"
-                strokeWidth="2"
-              />
-              <path
-                d="M214 34 C214 27 222 23 229 26 C233 19 245 20 248 28 C254 28 257 34 254 39 L216 39 C213 39 213 36 214 34 Z"
-                fill="#FFFFFF"
-                stroke="#C9B199"
-                strokeWidth="2"
-              />
-            </g>
+          <defs>
+            <linearGradient id={ids.drumLeft} x1="24" y1="110" x2="94" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#E6CA9F" />
+              <stop offset="55%" stopColor="#F6E4C6" />
+              <stop offset="100%" stopColor="#FFF5E4" />
+            </linearGradient>
+            <linearGradient id={ids.drumRight} x1="186" y1="110" x2="256" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#F5E1C0" />
+              <stop offset="55%" stopColor="#EAD0A8" />
+              <stop offset="100%" stopColor="#D6B485" />
+            </linearGradient>
+            <linearGradient id={ids.drumCrown} x1="24" y1="50" x2="256" y2="50" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#EAD0A8" />
+              <stop offset="45%" stopColor="#FFF2DA" />
+              <stop offset="100%" stopColor="#DFBF92" />
+            </linearGradient>
+            <linearGradient id={ids.plinthLeft} x1="24" y1="152" x2="94" y2="152" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#85614B" />
+              <stop offset="100%" stopColor="#A67E65" />
+            </linearGradient>
+            <linearGradient id={ids.plinthRight} x1="186" y1="152" x2="256" y2="152" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#9C755D" />
+              <stop offset="100%" stopColor="#7A5742" />
+            </linearGradient>
+            <linearGradient id={ids.sky} x1="140" y1="42" x2="140" y2="174" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#D7EAF3" />
+              <stop offset="100%" stopColor="#BDD8E6" />
+            </linearGradient>
+            <linearGradient id={ids.glass} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#5293A0" />
+              <stop offset="100%" stopColor="#356A75" />
+            </linearGradient>
+            <radialGradient id={ids.shadow} cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#6B472E" stopOpacity="0.24" />
+              <stop offset="70%" stopColor="#6B472E" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#6B472E" stopOpacity="0" />
+            </radialGradient>
+          </defs>
 
-            {/* Cartoon Ground Shadow Oval */}
-            <ellipse cx="140" cy="186" rx="114" ry="12" fill="#8C6443" fillOpacity="0.2" />
+          {/* Soft Ground Contact Shadow */}
+          <ellipse cx="140" cy="182" rx="122" ry="13" fill={`url(#${ids.shadow})`} />
 
-            {/* DEEP HOLLOW CENTRAL CAVITY (Sky + Far Opposite Courtyard Wall Seen Through Building) */}
-            <g>
-              {/* Sky visible through center opening */}
-              <rect x="94" y="64" width="92" height="114" fill="#CBE2EE" />
+          {/* Hollow Central Courtyard & Recessed Portico */}
+          <g>
+            {/* Sky visible through center atrium */}
+            <rect x="94" y="64" width="92" height="114" fill={`url(#${ids.sky})`} />
 
-              {/* Far-side opposite inner curved wall inside the hollow courtyard */}
-              <path
-                d="M116 90 L164 90 L164 174 L116 174 Z"
-                fill="#EBD4B4"
-                stroke="#5C3B24"
-                strokeWidth="2"
-              />
-              <rect x="116" y="148" width="48" height="26" fill="#9E7962" stroke="#5C3B24" strokeWidth="1.8" />
-              {/* Center pass-through sky portal on the far wall */}
-              <rect x="133" y="102" width="14" height="72" rx="1.5" fill="#D5EAF5" stroke="#5C3B24" strokeWidth="2" />
+            {/* Far opposite inner curved wall */}
+            <rect
+              x="116"
+              y="88"
+              width="48"
+              height="86"
+              fill="#EBD4B4"
+              stroke="#6B472E"
+              strokeWidth="1.6"
+            />
+            <rect
+              x="116"
+              y="148"
+              width="48"
+              height="26"
+              fill="#9B755E"
+              stroke="#6B472E"
+              strokeWidth="1.5"
+            />
+            <rect
+              x="133"
+              y="102"
+              width="14"
+              height="72"
+              rx="1.5"
+              fill={`url(#${ids.sky})`}
+              stroke="#6B472E"
+              strokeWidth="1.6"
+            />
 
-              {/* Left Interior Angled Cavity Wall (3D Depth) */}
-              <path
-                d="M94 64 L116 78 L116 174 L94 178 Z"
-                fill="#DFC098"
-                stroke="#5C3B24"
-                strokeWidth="2.4"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M94 134 L116 144 L116 174 L94 178 Z"
-                fill="#8C6852"
-                stroke="#5C3B24"
-                strokeWidth="2"
-              />
-              {/* Shaded doorway & inner slit on left cavity wall */}
-              <path d="M101 114 L109 119 L109 175 L101 177 Z" fill="#5C3E2C" />
-              <path d="M111 94 L114 96 L114 136 L111 135 Z" fill="#437D89" />
-
-              {/* Right Interior Angled Cavity Wall (3D Depth) */}
-              <path
-                d="M186 64 L164 78 L164 174 L186 178 Z"
-                fill="#D4B187"
-                stroke="#5C3B24"
-                strokeWidth="2.4"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M186 134 L164 144 L164 174 L186 178 Z"
-                fill="#7D5C48"
-                stroke="#5C3B24"
-                strokeWidth="2"
-              />
-              {/* Shaded doorway alcove on right cavity wall */}
-              <path d="M171 119 L179 114 L179 177 L171 175 Z" fill="#5C3E2C" />
-
-              {/* Angled Coffered Portico Underside Ceiling */}
-              <path
-                d="M94 64 L186 64 L164 78 L116 78 Z"
-                fill="#BA916A"
-                stroke="#5C3B24"
-                strokeWidth="2.4"
-                strokeLinejoin="round"
-              />
-              <line x1="124" y1="64" x2="128" y2="78" stroke="#7A563B" strokeWidth="1.4" opacity="0.5" />
-              <line x1="140" y1="64" x2="140" y2="78" stroke="#7A563B" strokeWidth="1.4" opacity="0.5" />
-              <line x1="156" y1="64" x2="152" y2="78" stroke="#7A563B" strokeWidth="1.4" opacity="0.5" />
-
-              {/* Deeper Inner Recessed Columns inside Cavity */}
-              <rect x="125" y="78" width="6.5" height="96" rx="2.5" fill="#E6CCA9" stroke="#5C3B24" strokeWidth="1.8" />
-              <rect x="148.5" y="78" width="6.5" height="96" rx="2.5" fill="#E6CCA9" stroke="#5C3B24" strokeWidth="1.8" />
-
-              {/* Cute Cartoon Palm & Courtyard Shrubs inside the Cavity */}
-              <g>
-                <circle cx="122" cy="166" r="7" fill="#5D9A43" stroke="#3D6B2A" strokeWidth="1.8" />
-                <circle cx="131" cy="163" r="8" fill="#77BD59" stroke="#3D6B2A" strokeWidth="1.8" />
-                <circle cx="141" cy="167" r="7" fill="#63A348" stroke="#3D6B2A" strokeWidth="1.8" />
-                <circle cx="155" cy="165" r="7.5" fill="#77BD59" stroke="#3D6B2A" strokeWidth="1.8" />
-              </g>
-
-              {/* Front Tall Cartoon Sandstone Columns */}
-              <rect x="108" y="68" width="10.5" height="109" rx="4" fill="#FCECD4" stroke="#5C3B24" strokeWidth="2.5" />
-              <rect x="110.5" y="71" width="3" height="103" rx="1.5" fill="#FFFFFF" opacity="0.72" />
-              <rect x="161.5" y="68" width="10.5" height="109" rx="4" fill="#FCECD4" stroke="#5C3B24" strokeWidth="2.5" />
-              <rect x="164" y="71" width="3" height="103" rx="1.5" fill="#FFFFFF" opacity="0.72" />
-            </g>
-
-            {/* OUTER ROUND SANDSTONE DRUM SHELL (Top Arch + Left & Right Curved Wings) */}
-            {/* Top Continuous Header Crown with Open Top-Center Ring Cavity */}
+            {/* Left Interior Angled Cavity Wall */}
             <path
-              d="M24 54 C24 36 256 36 256 54 L256 68 L186 68 L186 64 L94 64 L94 68 L24 68 Z"
-              fill="#F5E1C0"
-              stroke="#5C3B24"
-              strokeWidth="3"
+              d="M94 64 L116 78 L116 174 L94 178 Z"
+              fill="#DFC098"
+              stroke="#6B472E"
+              strokeWidth="1.8"
               strokeLinejoin="round"
             />
-            <ellipse
-              cx="140"
-              cy="49"
-              rx="116"
-              ry="14"
-              fill="#FFEED6"
-              stroke="#5C3B24"
-              strokeWidth="2.8"
-            />
-            {/* Top-Center Hollow Courtyard Cavity Opening in the Roof Ring */}
-            <ellipse
-              cx="140"
-              cy="49"
-              rx="64"
-              ry="7.5"
-              fill="#CBE2EE"
-              stroke="#5C3B24"
-              strokeWidth="2.4"
-            />
-            {/* Inner Ring Wall Crescent Visible Inside Top Cavity */}
             <path
-              d="M78 49 C92 43 188 43 202 49 C185 46 95 46 78 49 Z"
+              d="M94 134 L116 144 L116 174 L94 178 Z"
+              fill="#8C6852"
+              stroke="#6B472E"
+              strokeWidth="1.6"
+            />
+            <path d="M101 114 L109 119 L109 175 L101 177 Z" fill="#5C3E2C" />
+            <path d="M111 94 L114 96 L114 136 L111 135 Z" fill="#3E7480" />
+
+            {/* Right Interior Angled Cavity Wall */}
+            <path
+              d="M186 64 L164 78 L164 174 L186 178 Z"
               fill="#D4B187"
-            />
-
-            {/* Left Curved Wing Wall */}
-            <path
-              d="M24 62 L94 62 L94 178 C64 177 38 174 24 168 Z"
-              fill="#F5E1C0"
-              stroke="#5C3B24"
-              strokeWidth="3"
+              stroke="#6B472E"
+              strokeWidth="1.8"
               strokeLinejoin="round"
             />
             <path
-              d="M50 63 C70 63 82 63 93 63 L93 176 C75 176 62 175 50 173 Z"
-              fill="#FFF4E1"
-              fillOpacity="0.6"
+              d="M186 134 L164 144 L164 174 L186 178 Z"
+              fill="#7D5C48"
+              stroke="#6B472E"
+              strokeWidth="1.6"
             />
+            <path d="M171 119 L179 114 L179 177 L171 175 Z" fill="#5C3E2C" />
+
+            {/* Coffered Portico Underside Ceiling */}
             <path
-              d="M24 128 C48 134 72 135 94 135 L94 178 C64 177 38 174 24 168 Z"
-              fill="#9E7962"
-              stroke="#5C3B24"
-              strokeWidth="2.8"
+              d="M94 64 L186 64 L164 78 L116 78 Z"
+              fill="#B98F68"
+              stroke="#6B472E"
+              strokeWidth="1.8"
               strokeLinejoin="round"
             />
+            <line x1="124" y1="64" x2="128" y2="78" stroke="#6B472E" strokeWidth="1.2" opacity="0.45" />
+            <line x1="140" y1="64" x2="140" y2="78" stroke="#6B472E" strokeWidth="1.2" opacity="0.45" />
+            <line x1="156" y1="64" x2="152" y2="78" stroke="#6B472E" strokeWidth="1.2" opacity="0.45" />
 
-            {/* Right Curved Wing Wall */}
-            <path
-              d="M186 62 L256 62 L256 168 C242 174 216 177 186 178 Z"
-              fill="#EED6B2"
-              stroke="#5C3B24"
-              strokeWidth="3"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M186 135 C208 135 232 134 256 128 L256 168 C242 174 216 177 186 178 Z"
-              fill="#947059"
-              stroke="#5C3B24"
-              strokeWidth="2.8"
-              strokeLinejoin="round"
-            />
+            {/* Inner Recessed Columns */}
+            <rect x="125" y="78" width="6.5" height="96" rx="2" fill="#E6CCA9" stroke="#6B472E" strokeWidth="1.5" />
+            <rect x="148.5" y="78" width="6.5" height="96" rx="2" fill="#E6CCA9" stroke="#6B472E" strokeWidth="1.5" />
 
-            {/* Left Wing: 4 Foreshortened Cartoon Teal Glass Slits */}
-            <g>
-              <rect x="34" y="75" width="5.5" height="84" rx="2" fill="#437D89" stroke="#5C3B24" strokeWidth="2" />
-              <rect x="45" y="75" width="7" height="86" rx="2" fill="#437D89" stroke="#5C3B24" strokeWidth="2" />
-              <rect x="58" y="75" width="9" height="88" rx="2" fill="#437D89" stroke="#5C3B24" strokeWidth="2" />
-              <rect x="73" y="75" width="11" height="32" rx="2" fill="#437D89" stroke="#5C3B24" strokeWidth="2" />
-              <rect x="73" y="114" width="11" height="51" rx="2" fill="#437D89" stroke="#5C3B24" strokeWidth="2" />
-              <line x1="60" y1="84" x2="65" y2="79" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.75" />
-              <line x1="75" y1="84" x2="81" y2="79" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.75" />
-              <line x1="75" y1="124" x2="81" y2="119" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.75" />
-            </g>
+            {/* Front Tall Sandstone Columns */}
+            <rect x="108" y="68" width="10.5" height="109" rx="3.5" fill="#FCECD4" stroke="#6B472E" strokeWidth="1.9" />
+            <rect x="110.5" y="71" width="2.8" height="103" rx="1.4" fill="#FFFFFF" opacity="0.68" />
+            <rect x="161.5" y="68" width="10.5" height="109" rx="3.5" fill="#F5DFBF" stroke="#6B472E" strokeWidth="1.9" />
+            <rect x="164" y="71" width="2.8" height="103" rx="1.4" fill="#FFFFFF" opacity="0.58" />
+          </g>
 
-            {/* Right Wing: 4 Symmetrical Cartoon Teal Glass Slits */}
-            <g>
-              <rect x="196" y="75" width="11" height="32" rx="2" fill="#437D89" stroke="#5C3B24" strokeWidth="2" />
-              <rect x="196" y="114" width="11" height="51" rx="2" fill="#437D89" stroke="#5C3B24" strokeWidth="2" />
-              <rect x="213" y="75" width="9" height="88" rx="2" fill="#437D89" stroke="#5C3B24" strokeWidth="2" />
-              <rect x="228" y="75" width="7" height="86" rx="2" fill="#437D89" stroke="#5C3B24" strokeWidth="2" />
-              <rect x="240.5" y="75" width="5.5" height="84" rx="2" fill="#437D89" stroke="#5C3B24" strokeWidth="2" />
-              <line x1="198" y1="84" x2="204" y2="79" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.75" />
-              <line x1="215" y1="84" x2="220" y2="79" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.75" />
-            </g>
-          </svg>
-        </div>
+          {/* Outer Round Sandstone Drum Shell */}
+          <path
+            d="M24 54 C24 36 256 36 256 54 L256 68 L186 68 L186 64 L94 64 L94 68 L24 68 Z"
+            fill={`url(#${ids.drumCrown})`}
+            stroke="#6B472E"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <ellipse
+            cx="140"
+            cy="49"
+            rx="116"
+            ry="14"
+            fill="#FFF0D8"
+            stroke="#6B472E"
+            strokeWidth="2.1"
+          />
+          {/* Top-Center Hollow Roof Ring Cavity */}
+          <ellipse
+            cx="140"
+            cy="49"
+            rx="64"
+            ry="7.5"
+            fill={`url(#${ids.sky})`}
+            stroke="#6B472E"
+            strokeWidth="1.8"
+          />
+          <path
+            d="M78 49 C92 43 188 43 202 49 C185 46 95 46 78 49 Z"
+            fill="#CDA77A"
+          />
 
-        {/* BOTTOM-LEFT: Cartoon 3D RG Plaza Steps & Puffy Bushes */}
-        <div
-          className="absolute -left-6 sm:left-5 lg:left-8 bottom-14 sm:bottom-18 opacity-80 sm:opacity-90"
-          style={{
-            transform: "translate3d(0, 0, 18px) rotateY(12deg) rotateX(6deg)",
-          }}
-        >
-          <svg
-            className="w-44 h-36 sm:w-52 sm:h-40 drop-shadow-[4px_6px_0px_rgba(92,59,36,0.16)]"
-            viewBox="0 0 210 160"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {/* Cartoon Terracotta Brick Planter Wall */}
-            <rect x="18" y="28" width="150" height="34" rx="6" fill="#D47A5E" stroke="#5C3B24" strokeWidth="2.8" />
-            <line x1="22" y1="40" x2="164" y2="40" stroke="#7D3E2B" strokeWidth="1.6" strokeDasharray="16 6" opacity="0.55" />
-            <line x1="28" y1="51" x2="160" y2="51" stroke="#7D3E2B" strokeWidth="1.6" strokeDasharray="14 8" opacity="0.55" />
+          {/* Left Curved Wing Wall */}
+          <path
+            d="M24 62 L94 62 L94 178 C64 177 38 174 24 168 Z"
+            fill={`url(#${ids.drumLeft})`}
+            stroke="#6B472E"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M24 128 C48 134 72 135 94 135 L94 178 C64 177 38 174 24 168 Z"
+            fill={`url(#${ids.plinthLeft})`}
+            stroke="#6B472E"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
 
-            {/* Fluffy Cartoon Courtyard Shrubs */}
-            <g>
-              <circle cx="42" cy="27" r="12" fill="#63A348" stroke="#3D6B2A" strokeWidth="2.5" />
-              <circle cx="56" cy="22" r="14" fill="#77BD59" stroke="#3D6B2A" strokeWidth="2.5" />
-              <circle cx="71" cy="27" r="11" fill="#63A348" stroke="#3D6B2A" strokeWidth="2.5" />
-              <circle cx="54" cy="17" r="4" fill="#A5E087" />
+          {/* Right Curved Wing Wall */}
+          <path
+            d="M186 62 L256 62 L256 168 C242 174 216 177 186 178 Z"
+            fill={`url(#${ids.drumRight})`}
+            stroke="#6B472E"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M186 135 C208 135 232 134 256 128 L256 168 C242 174 216 177 186 178 Z"
+            fill={`url(#${ids.plinthRight})`}
+            stroke="#6B472E"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
 
-              <circle cx="132" cy="28" r="10" fill="#63A348" stroke="#3D6B2A" strokeWidth="2.5" />
-              <circle cx="145" cy="24" r="11.5" fill="#77BD59" stroke="#3D6B2A" strokeWidth="2.5" />
-            </g>
+          {/* Left Wing Foreshortened Glass Slits */}
+          <g stroke="#6B472E" strokeWidth="1.6">
+            <rect x="34" y="75" width="5.5" height="84" rx="1.8" fill={`url(#${ids.glass})`} />
+            <rect x="45" y="75" width="7" height="86" rx="1.8" fill={`url(#${ids.glass})`} />
+            <rect x="58" y="75" width="9" height="88" rx="1.8" fill={`url(#${ids.glass})`} />
+            <rect x="73" y="75" width="11" height="32" rx="1.8" fill={`url(#${ids.glass})`} />
+            <rect x="73" y="114" width="11" height="51" rx="1.8" fill={`url(#${ids.glass})`} />
+          </g>
+          <g stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" opacity="0.65">
+            <line x1="60" y1="84" x2="65" y2="79" />
+            <line x1="75" y1="84" x2="81" y2="79" />
+            <line x1="75" y1="124" x2="81" y2="119" />
+          </g>
 
-            {/* Chunky Cascading Cream-Sandstone Steps */}
-            <g>
-              <rect x="18" y="64" width="136" height="18" rx="4" fill="#FFF2DE" stroke="#5C3B24" strokeWidth="2.5" />
-              <rect x="134" y="64" width="20" height="18" rx="3" fill="#D47A5E" stroke="#5C3B24" strokeWidth="2.5" />
-
-              <rect x="18" y="84" width="152" height="18" rx="4" fill="#FAE8CC" stroke="#5C3B24" strokeWidth="2.5" />
-              <rect x="150" y="84" width="20" height="18" rx="3" fill="#D47A5E" stroke="#5C3B24" strokeWidth="2.5" />
-
-              <rect x="18" y="104" width="168" height="18" rx="4" fill="#F4DCBA" stroke="#5C3B24" strokeWidth="2.5" />
-              <rect x="166" y="104" width="20" height="18" rx="3" fill="#D47A5E" stroke="#5C3B24" strokeWidth="2.5" />
-
-              <rect x="18" y="124" width="182" height="20" rx="5" fill="#ECD0A6" stroke="#5C3B24" strokeWidth="2.8" />
-              <rect x="180" y="124" width="20" height="20" rx="4" fill="#D47A5E" stroke="#5C3B24" strokeWidth="2.8" />
-            </g>
-          </svg>
-        </div>
-
-        {/* UPPER-LEFT: Playful Cartoon 3D Round RGIPT Coin Crest */}
-        <div
-          className="hidden md:block absolute left-8 lg:left-14 top-28 opacity-80"
-          style={{
-            transform: "translate3d(0, 0, 14px)",
-          }}
-        >
-          <div className="w-20 h-20 rounded-full border-[3px] border-[#5c3b24] bg-gradient-to-br from-[#fff5e4] to-[#ecd2ab] shadow-[4px_5px_0_rgba(92,59,36,0.18)] flex flex-col items-center justify-center">
-            <div className="w-16 h-16 rounded-full border-2 border-dashed border-[#8c5e3c]/60 flex flex-col items-center justify-center">
-              <span className="text-[11px] font-black tracking-[0.18em] text-[#5c3b24]">
-                RGIPT
-              </span>
-              <span className="text-[8px] font-extrabold tracking-widest text-[#8c5e3c] mt-0.5">
-                JAIS
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* LOWER-RIGHT: Cartoon Circular Window Archway */}
-        <div
-          className="hidden md:flex absolute right-10 lg:right-16 bottom-24 opacity-80 items-center justify-center"
-          style={{
-            transform: "translate3d(0, 0, 16px) rotateY(-10deg)",
-          }}
-        >
-          <div className="w-24 h-28 rounded-t-3xl rounded-b-xl border-[3px] border-[#5c3b24] bg-gradient-to-b from-[#fae7cb] to-[#dfc095] shadow-[4px_5px_0_rgba(92,59,36,0.18)] flex items-center justify-center">
-            <div className="w-13 h-13 rounded-full border-[3.5px] border-[#5c3b24] bg-[#CBE1EC] flex items-center justify-center relative overflow-hidden">
-              <div className="w-12 h-[2px] bg-[#5c3b24]/40" />
-              <div className="absolute -top-1 -left-1 w-6 h-6 rounded-full bg-white/55" />
-            </div>
-          </div>
-        </div>
+          {/* Right Wing Foreshortened Glass Slits */}
+          <g stroke="#6B472E" strokeWidth="1.6">
+            <rect x="196" y="75" width="11" height="32" rx="1.8" fill={`url(#${ids.glass})`} />
+            <rect x="196" y="114" width="11" height="51" rx="1.8" fill={`url(#${ids.glass})`} />
+            <rect x="213" y="75" width="9" height="88" rx="1.8" fill={`url(#${ids.glass})`} />
+            <rect x="228" y="75" width="7" height="86" rx="1.8" fill={`url(#${ids.glass})`} />
+            <rect x="240.5" y="75" width="5.5" height="84" rx="1.8" fill={`url(#${ids.glass})`} />
+          </g>
+          <g stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" opacity="0.65">
+            <line x1="198" y1="84" x2="204" y2="79" />
+            <line x1="215" y1="84" x2="220" y2="79" />
+          </g>
+        </svg>
       </div>
     </div>
   );

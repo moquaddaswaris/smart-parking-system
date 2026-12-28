@@ -7,15 +7,42 @@ interface HeaderProps {
   onRefresh: () => void;
   isRefreshing: boolean;
   lastSync?: string;
+  isLive?: boolean;
+  isConnecting?: boolean;
+  connectionError?: string | null;
 }
 
 export default function Header({
   onRefresh,
   isRefreshing,
   lastSync,
+  isLive = false,
+  isConnecting = false,
+  connectionError = null,
 }: HeaderProps) {
+  const statusDotClass = isLive
+    ? "bg-emerald-500 animate-pulse"
+    : isConnecting
+      ? "bg-amber-500 animate-pulse"
+      : "bg-danger";
+
+  const statusLabel = isLive
+    ? lastSync
+      ? lastSync.split(" ")[1] || lastSync
+      : "Live"
+    : isConnecting
+      ? "Connecting..."
+      : "Offline";
+
+  const statusHint = isRefreshing
+    ? "Refreshing live parking data"
+    : isLive
+      ? "Live connection active — tap to refresh"
+      : isConnecting
+        ? "Connecting to parking server"
+        : connectionError || "Server offline — tap to retry";
   return (
-    <header className="sticky top-0 z-40 border-t-2 border-primary/80 border-b border-border/50 bg-card/95 backdrop-blur-md shadow-[0_2px_12px_-4px_rgba(107,68,43,0.09)]">
+    <header className="sticky top-0 z-40 border-t-2 border-primary/75 border-b border-white/65 bg-white/45 backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_12px_32px_-6px_rgba(107,68,43,0.18),0_4px_12px_-2px_rgba(35,25,18,0.08)]">
       <div className="mx-auto flex h-14 sm:h-16 max-w-5xl items-center justify-between px-3.5 sm:px-6">
         {/* RGIPT Smart Parking Product Brand */}
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -66,13 +93,13 @@ export default function Header({
             type="button"
             onClick={onRefresh}
             disabled={isRefreshing}
-            aria-label={isRefreshing ? "Refreshing live data" : "Tap to refresh parking status"}
-            title="Tap to refresh live status"
-            className="touch-target flex items-center gap-1.5 sm:gap-2 rounded-full border border-border bg-card hover:bg-border-subtle px-2.5 sm:px-3 py-1.5 text-foreground shadow-2xs transition active:scale-95 disabled:opacity-60 cursor-pointer"
+            aria-label={statusHint}
+            title={statusHint}
+            className="touch-target flex items-center gap-1.5 sm:gap-2 rounded-full border border-border bg-card/85 hover:bg-border-subtle px-2.5 sm:px-3 py-1.5 text-foreground shadow-2xs transition active:scale-95 disabled:opacity-60 cursor-pointer"
           >
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <span className={`h-2 w-2 rounded-full shrink-0 ${statusDotClass}`} />
             <span className="font-mono text-[11px] sm:text-xs font-extrabold tabular-nums text-foreground">
-              {lastSync ? lastSync.split(" ")[1] || lastSync : "Syncing..."}
+              {statusLabel}
             </span>
             <RefreshCw
               className={`h-3.5 w-3.5 text-primary shrink-0 transition-transform ${isRefreshing ? "animate-spin" : ""

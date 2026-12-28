@@ -109,8 +109,16 @@ export default function QuickStats({ stats, zoneName, slots = [] }: QuickStatsPr
         </div>
       </div>
 
+      {/* Thin divider line with occupancy percentage at the bottom-right of the quickstat squares */}
+      <div className="mt-2.5 flex items-center gap-2.5">
+        <div className="h-[1px] flex-1 bg-border" aria-hidden="true" />
+        <span className="text-[10.5px] font-black tabular-nums text-muted shrink-0">
+          {stats.occupancyPercentage}% Occupied
+        </span>
+      </div>
+
       {/* Per-Zone Free Badges */}
-      <div className="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-border">
+      <div className="grid grid-cols-2 gap-2 mt-2">
         <div className="flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-lg bg-border-subtle border border-border">
           <span className="text-[11px] font-extrabold text-foreground truncate">Zone 1 (P01–P07)</span>
           <span className="text-[10px] font-black text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded tabular-nums shrink-0">

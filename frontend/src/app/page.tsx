@@ -11,14 +11,18 @@ import FilterBar from "@/components/FilterBar";
 import CourtyardMap from "@/components/CourtyardMap";
 import CampusInfoView from "@/components/CampusInfoView";
 import RgiptCampusBackdrop from "@/components/RgiptCampusBackdrop";
+import DashboardClock from "@/components/DashboardClock";
 
-import { Grid, Info } from "lucide-react";
+import { Grid, Info, WifiOff, Loader2 } from "lucide-react";
 
 export default function Home() {
   const {
     data,
     refresh,
     isRefreshing,
+    isLive,
+    isConnecting,
+    connectionError,
   } = useParkingStatus();
 
   // Filter hook handles counting and status filtering
@@ -61,7 +65,7 @@ export default function Home() {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-background text-foreground overflow-x-clip">
-      {/* Interactive 3D & 2D RGIPT Architectural Campus Backdrop */}
+      {/* RGIPT Round Building Architectural Backdrop */}
       <RgiptCampusBackdrop />
 
       {/* Top Mobile-First Header with Clear RGIPT Branding & Unified Live Sync */}
@@ -69,6 +73,9 @@ export default function Home() {
         onRefresh={refresh}
         isRefreshing={isRefreshing}
         lastSync={data?.last_updated}
+        isLive={isLive}
+        isConnecting={isConnecting}
+        connectionError={connectionError}
       />
 
       {/* Main Content Area */}
@@ -78,54 +85,58 @@ export default function Home() {
         className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-3 py-3 pb-8 focus:outline-none sm:px-6 sm:py-5"
       >
         <div className="flex flex-col gap-3.5">
-          {/* Smart Parking Dashboard Header with View Switcher at Top */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          {/* Smart Parking Dashboard Header with View Switcher & Minimalist Date/Time */}
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2.5">
             <div>
               <h1 className="text-lg sm:text-2xl font-black tracking-tight text-foreground">
                 RGIPT Smart Parking Dashboard
               </h1>
               <p className="text-xs sm:text-sm font-semibold text-muted">
-                19-Bay Courtyard · Zone 1: 7 (P01–P07) · Zone 2: 12 (6 Up / 6 Down)
+                19-Bay Courtyard · Zone 1 (7) · Zone 2 (12)
               </p>
             </div>
 
-            {/* Main Primary View Switcher: Parking Slots vs Lot Info */}
-            <div
-              role="tablist"
-              aria-label="Parking Dashboard Navigation"
-              className="flex items-center gap-1 rounded-xl border border-border/80 bg-card p-1 shadow-2xs self-start sm:self-auto"
-            >
-              <button
-                type="button"
-                role="tab"
-                id="tab-slots"
-                aria-selected={activeTab === "slots"}
-                aria-controls="panel-slots"
-                onClick={() => setActiveTab("slots")}
-                className={`touch-target flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${activeTab === "slots"
-                  ? "bg-primary text-white shadow-xs"
-                  : "text-muted hover:text-foreground hover:bg-border-subtle"
-                  }`}
-              >
-                <Grid className="h-3.5 w-3.5" />
-                <span>Parking Slots</span>
-              </button>
+            <div className="flex flex-col items-start sm:items-end gap-1.5 self-start sm:self-auto">
+              <DashboardClock />
 
-              <button
-                type="button"
-                role="tab"
-                id="tab-info"
-                aria-selected={activeTab === "info"}
-                aria-controls="panel-info"
-                onClick={() => setActiveTab("info")}
-                className={`touch-target flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${activeTab === "info"
-                  ? "bg-primary text-white shadow-xs"
-                  : "text-muted hover:text-foreground hover:bg-border-subtle"
-                  }`}
+              {/* Main Primary View Switcher: Parking Slots vs Lot Info */}
+              <div
+                role="tablist"
+                aria-label="Parking Dashboard Navigation"
+                className="flex items-center gap-1 rounded-xl border border-border/80 bg-card p-1 shadow-2xs"
               >
-                <Info className="h-3.5 w-3.5" />
-                <span>Lot Info</span>
-              </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-slots"
+                  aria-selected={activeTab === "slots"}
+                  aria-controls="panel-slots"
+                  onClick={() => setActiveTab("slots")}
+                  className={`touch-target flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${activeTab === "slots"
+                    ? "bg-primary text-white shadow-xs"
+                    : "text-muted hover:text-foreground hover:bg-border-subtle"
+                    }`}
+                >
+                  <Grid className="h-3.5 w-3.5" />
+                  <span>Parking Slots</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-info"
+                  aria-selected={activeTab === "info"}
+                  aria-controls="panel-info"
+                  onClick={() => setActiveTab("info")}
+                  className={`touch-target flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition cursor-pointer ${activeTab === "info"
+                    ? "bg-primary text-white shadow-xs"
+                    : "text-muted hover:text-foreground hover:bg-border-subtle"
+                    }`}
+                >
+                  <Info className="h-3.5 w-3.5" />
+                  <span>Lot Info</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -213,6 +224,40 @@ export default function Home() {
                 }, 80);
               }}
             />
+          )}
+
+          {/* Live Connection State Notice (Bottom End) */}
+          {isConnecting && !data && (
+            <div
+              role="status"
+              className="flex items-center gap-2 rounded-xl border border-warning-border bg-warning-light px-3.5 py-2 text-xs font-bold text-warning shadow-2xs"
+            >
+              <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" />
+              <span>Connecting to VisionPark server for live slot status...</span>
+            </div>
+          )}
+
+          {!isConnecting && !isLive && connectionError && (
+            <div
+              role="status"
+              className="flex items-center justify-between gap-2 rounded-xl border border-danger-border bg-danger-light px-3.5 py-2 text-xs font-bold text-danger-dark shadow-2xs"
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <WifiOff className="h-3.5 w-3.5 shrink-0 text-danger" />
+                <span className="truncate">
+                  {data
+                    ? "Live connection lost — showing last received parking snapshot."
+                    : "Parking server unreachable — waiting to connect."}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={refresh}
+                className="shrink-0 rounded-lg border border-danger-border bg-card px-2.5 py-1 text-[11px] font-black text-danger-dark hover:bg-danger-light transition cursor-pointer"
+              >
+                Retry
+              </button>
+            </div>
           )}
         </div>
       </main>

@@ -270,21 +270,21 @@ export default function CourtyardMap({
     <section
       id="courtyard-map"
       aria-label="Continuous Horizontal 19-Slot Courtyard Map"
-      className="rounded-2xl bg-white p-2 sm:p-3 border-2 border-slate-200/90 shadow-xs space-y-2 text-slate-900"
+      className="rounded-2xl bg-card p-2 sm:p-3 border-2 border-border shadow-2xs space-y-2 text-foreground"
     >
       {/* View Mode Toggle Header */}
       <div className="flex items-center justify-between gap-2 pb-0.5">
-        <span className="text-xs font-black uppercase tracking-wider text-slate-800">
+        <span className="text-xs font-black uppercase tracking-wider text-foreground">
           Parking Lot Map
         </span>
 
-        <div className="bg-slate-100 p-0.5 rounded-xl flex items-center gap-1 border border-slate-200">
+        <div className="bg-border-subtle p-0.5 rounded-xl flex items-center gap-1 border border-border">
           <button
             type="button"
             onClick={() => setHorizontalMode("detail")}
             className={`touch-target py-1 px-2.5 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1.5 ${!isFit
-              ? "bg-white text-slate-900 shadow-xs border border-slate-200/80 font-black"
-              : "text-slate-600 hover:text-slate-900 font-bold"
+              ? "bg-card text-foreground shadow-xs border border-border/80 font-black"
+              : "text-muted hover:text-foreground font-bold"
               }`}
           >
             <MoveHorizontal className="h-3.5 w-3.5 text-sky-600" />
@@ -295,8 +295,8 @@ export default function CourtyardMap({
             type="button"
             onClick={() => setHorizontalMode("fit")}
             className={`touch-target py-1 px-2.5 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1.5 ${isFit
-              ? "bg-white text-slate-900 shadow-xs border border-slate-200/80 font-black"
-              : "text-slate-600 hover:text-slate-900 font-bold"
+              ? "bg-card text-foreground shadow-xs border border-border/80 font-black"
+              : "text-muted hover:text-foreground font-bold"
               }`}
           >
             <Maximize2 className="h-3.5 w-3.5 text-emerald-600" />
@@ -307,7 +307,7 @@ export default function CourtyardMap({
 
       {/* INTERACTIVE ARCHITECTURAL MINI-MAP & ZONE NAVIGATOR BAR (Detail Pan Mode) */}
       {!isFit && (
-        <div className="bg-slate-50 rounded-xl p-2 border border-slate-200 space-y-2">
+        <div className="bg-border-subtle/70 rounded-xl p-2 border border-border space-y-2">
           {/* Interactive Zone Jump & Step Pan Row */}
           <div className="flex items-center gap-1">
             <button
@@ -315,7 +315,7 @@ export default function CourtyardMap({
               onClick={() => panByStep(-1)}
               disabled={!viewportMetrics.canScrollLeft}
               aria-label="Pan courtyard map left"
-              className="h-7 w-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed shrink-0 cursor-pointer transition-colors"
+              className="h-7 w-7 rounded-lg bg-card border border-border flex items-center justify-center text-foreground hover:bg-border-subtle disabled:opacity-35 disabled:cursor-not-allowed shrink-0 cursor-pointer transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -377,7 +377,7 @@ export default function CourtyardMap({
               onClick={() => panByStep(1)}
               disabled={!viewportMetrics.canScrollRight}
               aria-label="Pan courtyard map right"
-              className="h-7 w-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed shrink-0 cursor-pointer transition-colors"
+              className="h-7 w-7 rounded-lg bg-card border border-border flex items-center justify-center text-foreground hover:bg-border-subtle disabled:opacity-35 disabled:cursor-not-allowed shrink-0 cursor-pointer transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -746,26 +746,27 @@ export default function CourtyardMap({
         </div>
       </div>
 
-      {/* Centered Legend Footer */}
-      <div className="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-1.5 text-xs font-bold text-slate-700 px-1 pt-2 border-t border-slate-100">
-        <span className="flex items-center gap-1.5">
-          <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-available inline-block" />
-          <span className="text-emerald-800 font-extrabold">Available</span>
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-occupied inline-block" />
-          <span className="text-red-700 font-extrabold">Occupied</span>
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-saved inline-block" />
-          <span className="text-[#1d4ed8] font-extrabold">Your Spot</span>
-        </span>
-      </div>
+      {/* Centered Legend & Subtle Double-Tap Hint */}
+      <div className="space-y-1.5 pt-2 border-t border-border">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-1.5 text-xs font-bold text-foreground px-1">
+          <span className="flex items-center gap-1.5">
+            <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-available inline-block" />
+            <span className="text-emerald-800 font-extrabold">Available</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-occupied inline-block" />
+            <span className="text-red-700 font-extrabold">Occupied</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="w-3.5 h-3.5 rounded-[3px] cv-bay-saved inline-block" />
+            <span className="text-[#1d4ed8] font-extrabold">Your Spot</span>
+          </span>
+        </div>
 
-      {/* Double-Tap Instruction Attached Below Legends */}
-      <div className="flex items-center justify-center gap-2 rounded-xl bg-slate-50/90 border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700">
-        <MousePointerClick className="h-4 w-4 text-[#6b442b] shrink-0" />
-        <span>Double tap to mark where you parked</span>
+        <p className="flex items-center justify-center gap-1.5 pb-0.5 text-[11px] font-semibold text-muted">
+          <MousePointerClick className="h-3.5 w-3.5 text-primary/80 shrink-0" />
+          <span>Double-tap any bay to mark your spot</span>
+        </p>
       </div>
     </section>
   );

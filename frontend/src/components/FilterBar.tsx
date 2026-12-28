@@ -29,15 +29,18 @@ export default function FilterBar({
         type="button"
         aria-pressed={statusFilter === "all"}
         onClick={() => onFilterChange("all")}
-        className={`touch-target flex items-center justify-center gap-1.5 rounded-xl py-2 px-1 text-xs font-black transition cursor-pointer select-none ${
-          statusFilter === "all"
-            ? "bg-primary text-white shadow-xs"
-            : "text-muted hover:text-foreground hover:bg-border-subtle"
-        }`}
+        className={`touch-target flex items-center justify-center gap-1.5 rounded-xl py-2 px-1 text-xs font-black transition cursor-pointer select-none ${statusFilter === "all"
+          ? "bg-primary text-white shadow-xs"
+          : "text-muted hover:text-foreground hover:bg-border-subtle"
+          }`}
       >
-        <Layers className="h-3.5 w-3.5 shrink-0" />
+        <Layers
+          className={`h-3.5 w-3.5 shrink-0 ${
+            statusFilter === "all" ? "text-white" : "text-primary"
+          }`}
+        />
         <span>All</span>
-        <span className="text-[10px] font-bold opacity-80">({counts.total})</span>
+        <span className="text-[10px] font-bold opacity-80 tabular-nums">({counts.total})</span>
       </button>
 
       {/* Free Bays Button */}
@@ -45,15 +48,18 @@ export default function FilterBar({
         type="button"
         aria-pressed={statusFilter === "available"}
         onClick={() => onFilterChange("available")}
-        className={`touch-target flex items-center justify-center gap-1.5 rounded-xl py-2 px-1 text-xs font-black transition cursor-pointer select-none ${
-          statusFilter === "available"
-            ? "bg-success text-white shadow-xs"
-            : "text-muted hover:text-foreground hover:bg-border-subtle"
-        }`}
+        className={`touch-target flex items-center justify-center gap-1.5 rounded-xl py-2 px-1 text-xs font-black transition cursor-pointer select-none ${statusFilter === "available"
+          ? "bg-success text-white shadow-xs"
+          : "text-muted hover:text-foreground hover:bg-border-subtle"
+          }`}
       >
-        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-success-light" />
+        <CheckCircle2
+          className={`h-3.5 w-3.5 shrink-0 ${
+            statusFilter === "available" ? "text-white" : "text-primary"
+          }`}
+        />
         <span>Free</span>
-        <span className="text-[10px] font-bold opacity-80">({counts.available})</span>
+        <span className="text-[10px] font-bold opacity-80 tabular-nums">({counts.available})</span>
       </button>
 
       {/* Occupied Bays Button */}
@@ -61,15 +67,18 @@ export default function FilterBar({
         type="button"
         aria-pressed={statusFilter === "occupied"}
         onClick={() => onFilterChange("occupied")}
-        className={`touch-target flex items-center justify-center gap-1.5 rounded-xl py-2 px-1 text-xs font-black transition cursor-pointer select-none ${
-          statusFilter === "occupied"
-            ? "bg-danger text-white shadow-xs"
-            : "text-muted hover:text-foreground hover:bg-border-subtle"
-        }`}
+        className={`touch-target flex items-center justify-center gap-1.5 rounded-xl py-2 px-1 text-xs font-black transition cursor-pointer select-none ${statusFilter === "occupied"
+          ? "bg-danger text-white shadow-xs"
+          : "text-muted hover:text-foreground hover:bg-border-subtle"
+          }`}
       >
-        <Car className="h-3.5 w-3.5 shrink-0 text-danger-light" />
+        <Car
+          className={`h-3.5 w-3.5 shrink-0 ${
+            statusFilter === "occupied" ? "text-white" : "text-primary"
+          }`}
+        />
         <span>Occupied</span>
-        <span className="text-[10px] font-bold opacity-80">({counts.occupied})</span>
+        <span className="text-[10px] font-bold opacity-80 tabular-nums">({counts.occupied})</span>
       </button>
     </div>
   );
