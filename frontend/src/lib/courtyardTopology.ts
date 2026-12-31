@@ -16,6 +16,19 @@ export interface VehicleStyle {
   stroke: string;
 }
 
+export const REAL_CAR_COLOR_STYLES: Record<string, VehicleStyle> = {
+  white: { label: "White Car", body: "#f8fafc", roof: "#e2e8f0", stroke: "#64748b" },
+  silver: { label: "Silver Car", body: "#cbd5e1", roof: "#94a3b8", stroke: "#475569" },
+  gray: { label: "Gray Car", body: "#64748b", roof: "#475569", stroke: "#334155" },
+  black: { label: "Black Car", body: "#1e293b", roof: "#0f172a", stroke: "#020617" },
+  red: { label: "Red Car", body: "#dc2626", roof: "#991b1b", stroke: "#7f1d1d" },
+  blue: { label: "Blue Car", body: "#2563eb", roof: "#1e40af", stroke: "#172554" },
+  green: { label: "Green Car", body: "#16a34a", roof: "#15803d", stroke: "#14532d" },
+  yellow: { label: "Yellow Car", body: "#eab308", roof: "#ca8a04", stroke: "#854d0e" },
+  orange: { label: "Orange Car", body: "#ea580c", roof: "#c2410c", stroke: "#7c2d12" },
+  brown: { label: "Brown Car", body: "#78350f", roof: "#451a03", stroke: "#290f02" },
+};
+
 export const VEHICLE_STYLES: VehicleStyle[] = [
   { label: "Dark SUV (Compact)", body: "#1e293b", roof: "#0f172a", stroke: "#020617" },
   { label: "Dark Obsidian SUV", body: "#111827", roof: "#030717", stroke: "#000000" },
@@ -55,5 +68,18 @@ export const COURTYARD_TOPOLOGY: Record<number, SlotTopology> = {
 
 export function getSlotCode(id: number): string {
   return COURTYARD_TOPOLOGY[id]?.code || `P${String(id).padStart(2, "0")}`;
+}
+
+export function resolveVehicleStyle(
+  carColor?: string | null,
+  fallbackStyleIdx: number = 0
+): VehicleStyle {
+  if (carColor) {
+    const normalized = carColor.trim().toLowerCase();
+    if (REAL_CAR_COLOR_STYLES[normalized]) {
+      return REAL_CAR_COLOR_STYLES[normalized];
+    }
+  }
+  return VEHICLE_STYLES[Math.abs(fallbackStyleIdx) % VEHICLE_STYLES.length];
 }
 

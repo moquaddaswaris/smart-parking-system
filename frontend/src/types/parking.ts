@@ -3,6 +3,7 @@ export interface ParkingSlotData {
   camera_id?: string;
   zone?: string;
   occupied: boolean;
+  car_color?: string | null;
   confidence?: number;
   last_status_change?: string;
 }

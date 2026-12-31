@@ -1,10 +1,92 @@
 import json
 from pathlib import Path
-from collections import deque
+from collections import Counter, deque
 from datetime import datetime
 from typing import List, Dict, Any, Optional, Tuple
 import cv2
 import numpy as np
+
+
+def classify_vehicle_color(frame: Optional[np.ndarray], bbox: List[int]) -> Optional[str]:
+    """
+    Classifies the dominant paint color of a detected vehicle using CIELAB color space.
+    Samples the lower/central body region (45%..86% height, 15%..85% width) to avoid
+    black/panoramic roofs, dark rear glass, and asphalt edges, and uses perceptual LAB
+    chroma so shaded white/silver/gray cars under cool sky light aren't misread as blue.
+    """
+    if frame is None or frame.size == 0 or len(bbox) < 4:
+        return None
+
+    h_frame, w_frame = frame.shape[:2]
+    vx1, vy1, vx2, vy2 = bbox
+    bw = max(0, vx2 - vx1)
+    bh = max(0, vy2 - vy1)
+    if bw < 6 or bh < 6:
+        return None
+
+    # Focus on body/doors/hatch region rather than roof/windshield/tires
+    cx1 = max(0, min(w_frame, int(vx1 + bw * 0.15)))
+    cx2 = max(0, min(w_frame, int(vx1 + bw * 0.85)))
+    cy1 = max(0, min(h_frame, int(vy1 + bh * 0.45)))
+    cy2 = max(0, min(h_frame, int(vy1 + bh * 0.86)))
+
+    if (cx2 - cx1) < 3 or (cy2 - cy1) < 3:
+        cx1 = max(0, min(w_frame, int(vx1)))
+        cx2 = max(0, min(w_frame, int(vx2)))
+        cy1 = max(0, min(h_frame, int(vy1)))
+        cy2 = max(0, min(h_frame, int(vy2)))
+
+    crop = frame[cy1:cy2, cx1:cx2]
+    if crop.size == 0:
+        return None
+
+    if crop.shape[0] > 24 or crop.shape[1] > 24:
+        crop = cv2.resize(crop, (24, 24), interpolation=cv2.INTER_AREA)
+
+    lab = cv2.cvtColor(crop, cv2.COLOR_BGR2LAB).astype(np.float32)
+    L_chan = lab[:, :, 0] * (100.0 / 255.0)
+    a_chan = lab[:, :, 1] - 128.0
+    b_chan = lab[:, :, 2] - 128.0
+    chroma = np.sqrt(a_chan * a_chan + b_chan * b_chan)
+
+    total_pixels = chroma.size
+    if total_pixels == 0:
+        return None
+
+    # Chromatic vs achromatic separation in perceptual LAB space
+    chromatic_mask = (chroma >= 11.0) & (L_chan >= 10.0)
+    chromatic_ratio = float(np.count_nonzero(chromatic_mask)) / total_pixels
+    chroma_p80 = float(np.percentile(chroma, 80))
+
+    if chromatic_ratio >= 0.25 and chroma_p80 >= 12.5:
+        med_a = float(np.median(a_chan[chromatic_mask]))
+        med_b = float(np.median(b_chan[chromatic_mask]))
+        med_L = float(np.median(L_chan[chromatic_mask]))
+        hue_deg = float(np.degrees(np.arctan2(med_b, med_a))) % 360.0
+
+        # CIELAB hue wheel: 0/360=magenta-red, 35=red, 60=orange, 90=yellow, 145=green, 255=blue
+        if hue_deg < 44.0 or hue_deg >= 325.0:
+            return "red"
+        if hue_deg < 68.0:
+            return "brown" if med_L < 38.0 else "orange"
+        if hue_deg < 108.0:
+            return "brown" if med_L < 38.0 else "yellow"
+        if hue_deg < 185.0:
+            return "green"
+        return "blue"
+
+    # Achromatic vehicle: combine median and 75th-percentile Lightness
+    L_med = float(np.median(L_chan))
+    L_p75 = float(np.percentile(L_chan, 75))
+    if L_p75 >= 60.0:
+        return "white"
+    if L_p75 >= 44.0:
+        return "silver"
+    if L_med < 12.0 and L_p75 < 26.0:
+        return "black"
+    if L_p75 >= 21.5:
+        return "gray"
+    return "black"
 
 def compute_box_intersection(box1: List[int], box2: List[int]) -> float:
     """Computes area of intersection between two [x1, y1, x2, y2] bounding boxes."""
@@ -49,6 +131,8 @@ class ParkingEngine:
         self.slots = slots if slots is not None else self._load_slots()
         self.history: Dict[int, deque] = {slot["id"]: deque(maxlen=self.history_size) for slot in self.slots}
         self.last_occupancy: Dict[int, bool] = {slot["id"]: False for slot in self.slots}
+        self.color_history: Dict[int, deque] = {slot["id"]: deque(maxlen=5) for slot in self.slots}
+        self.last_colors: Dict[int, Optional[str]] = {slot["id"]: None for slot in self.slots}
         self.consecutive_occupied: Dict[int, int] = {slot["id"]: 0 for slot in self.slots}
         self.consecutive_vacant: Dict[int, int] = {slot["id"]: 0 for slot in self.slots}
 
@@ -62,6 +146,8 @@ class ParkingEngine:
                         sid = item.get("id")
                         if sid in self.last_occupancy and item.get("occupied"):
                             self.last_occupancy[sid] = True
+                            if item.get("car_color"):
+                                self.last_colors[sid] = item.get("car_color")
             except Exception:
                 pass
 
@@ -98,6 +184,8 @@ class ParkingEngine:
         self.slots = self._load_slots()
         self.history = {slot["id"]: deque(maxlen=self.history_size) for slot in self.slots}
         self.last_occupancy = {slot["id"]: False for slot in self.slots}
+        self.color_history = {slot["id"]: deque(maxlen=5) for slot in self.slots}
+        self.last_colors = {slot["id"]: None for slot in self.slots}
         self.consecutive_occupied = {slot["id"]: 0 for slot in self.slots}
         self.consecutive_vacant = {slot["id"]: 0 for slot in self.slots}
         print(f"[ParkingEngine] Reloaded {len(self.slots)} parking slots.")
@@ -121,6 +209,8 @@ class ParkingEngine:
             slot_area = float(cv2.contourArea(pts_convex))
 
             is_occupied = False
+            best_det: Optional[Dict[str, Any]] = None
+            best_overlap = -1.0
 
             # Strategy 1: Match with detected vehicle bounding boxes (YOLO)
             if detections is not None and slot_area > 0:
@@ -160,12 +250,25 @@ class ParkingEngine:
                         or (overlap_vehicle >= 0.40 and (touch_inside or centroid_inside))
                     ):
                         is_occupied = True
-                        break
+                        if overlap_slot > best_overlap:
+                            best_overlap = overlap_slot
+                            best_det = det
 
             # Strategy 2: Computer Vision texture check inside polygon mask
             # ONLY when YOLO detections are not available (detections is None) AND fallback explicitly enabled
             elif detections is None and self.use_cv_fallback and frame is not None and slot_area > 0:
                 is_occupied = self._cv_polygon_check(frame, slot, pts_int)
+
+            # Extract and smooth vehicle color while occupied
+            if is_occupied and frame is not None:
+                color_box = best_det["bbox"] if best_det is not None else [
+                    slot["x1"], slot["y1"], slot["x2"], slot["y2"]
+                ]
+                detected_color = classify_vehicle_color(frame, color_box)
+                if detected_color:
+                    if sid not in self.color_history:
+                        self.color_history[sid] = deque(maxlen=5)
+                    self.color_history[sid].append(detected_color)
 
             # Strategy 3: Temporal smoothing with hysteresis state-machine
             # Prevents single-frame detection drops or momentary camera noise from flickering the state
@@ -185,6 +288,15 @@ class ParkingEngine:
                 new_state = (self.consecutive_occupied[sid] >= 3)
             else:
                 new_state = not (self.consecutive_vacant[sid] >= 4)
+
+            if new_state:
+                color_buf = self.color_history.get(sid)
+                if color_buf:
+                    self.last_colors[sid] = Counter(color_buf).most_common(1)[0][0]
+            else:
+                if sid in self.color_history:
+                    self.color_history[sid].clear()
+                self.last_colors[sid] = None
 
             raw_occupancy[sid] = new_state
 
@@ -251,7 +363,12 @@ class ParkingEngine:
                 {
                     "id": slot["id"],
                     "camera_id": slot.get("camera_id", self.camera_id),
-                    "occupied": bool(self.last_occupancy.get(slot["id"], False))
+                    "occupied": bool(self.last_occupancy.get(slot["id"], False)),
+                    "car_color": (
+                        self.last_colors.get(slot["id"])
+                        if self.last_occupancy.get(slot["id"], False)
+                        else None
+                    ),
                 }
                 for slot in self.slots
             ]

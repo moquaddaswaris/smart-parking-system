@@ -48,11 +48,12 @@ export function useParkingStatus() {
       // Sort slots numerically by ID
       const sorted = [...rawSlots].sort((a, b) => a.id - b.id);
 
-      // DIRECT OCCUPANCY MAPPING:
-      // Strictly map the real Boolean from the backend payload
+      // DIRECT OCCUPANCY & COLOR MAPPING:
+      // Strictly map the real Boolean and detected car_color from the backend payload
       const cleanSlots: ParkingSlotData[] = sorted.map((slot) => ({
         ...slot,
         occupied: Boolean(slot.occupied),
+        car_color: slot.occupied ? (slot.car_color ?? null) : null,
         zone: formatZoneName(slot.camera_id),
       }));
 
@@ -113,8 +114,10 @@ export function useParkingStatus() {
       rawBackendDataRef.current = newData;
       const processed = processBackendResponse(newData);
 
-      // Create signature of slot occupancy
-      const signature = processed.slots.map((s) => `${s.id}:${s.occupied ? 1 : 0}`).join(",");
+      // Create signature of slot occupancy and detected car color
+      const signature = processed.slots
+        .map((s) => `${s.id}:${s.occupied ? 1 : 0}:${s.car_color || ""}`)
+        .join(",");
 
       setData((prev) => {
         if (prev && signature === lastSignatureRef.current) {

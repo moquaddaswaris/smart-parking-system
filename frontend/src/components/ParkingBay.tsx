@@ -2,7 +2,11 @@
 
 import { useRef, MouseEvent } from "react";
 import { ParkingSlotData } from "@/types/parking";
-import { COURTYARD_TOPOLOGY, VEHICLE_STYLES } from "@/lib/courtyardTopology";
+import {
+  COURTYARD_TOPOLOGY,
+  VehicleStyle,
+  resolveVehicleStyle,
+} from "@/lib/courtyardTopology";
 
 interface ParkingBayProps {
   slot: ParkingSlotData;
@@ -13,13 +17,12 @@ interface ParkingBayProps {
 }
 
 export function VerticalCarGraphic({
-  styleIdx,
+  car,
   isFitMode,
 }: {
-  styleIdx: number;
+  car: VehicleStyle;
   isFitMode: boolean;
 }) {
-  const car = VEHICLE_STYLES[styleIdx % VEHICLE_STYLES.length];
   const sizeClass = isFitMode ? "w-[15px] h-[30px]" : "w-[32px] h-[62px] sm:w-[34px] sm:h-[66px]";
 
   return (
@@ -52,12 +55,12 @@ export default function ParkingBay({
   isSaved = false,
   onToggleSave,
 }: ParkingBayProps) {
-  const { id, occupied } = slot;
+  const { id, occupied, car_color } = slot;
   const lastTapRef = useRef<number>(0);
 
   const topology = COURTYARD_TOPOLOGY[id];
   const code = topology?.code || `P${String(id).padStart(2, "0")}`;
-  const styleIdx = topology?.styleIdx ?? (id % VEHICLE_STYLES.length);
+  const carStyle = resolveVehicleStyle(car_color, topology?.styleIdx ?? id);
 
   // Supports reliable double-tap on both touchscreens and desktop mice, plus keyboard activation
   const handleActivate = (e: MouseEvent<HTMLButtonElement>) => {
@@ -87,7 +90,13 @@ export default function ParkingBay({
       ? "bg-[#dc2626] text-white"
       : "bg-[#16a34a] text-white";
 
-  const stateLabel = isSaved ? "Your Spot" : occupied ? "Occupied" : "Available";
+  const stateLabel = isSaved
+    ? "Your Spot"
+    : occupied
+      ? car_color
+        ? `Occupied (${carStyle.label})`
+        : "Occupied"
+      : "Available";
 
   return (
     <button
@@ -116,7 +125,7 @@ export default function ParkingBay({
       {/* Center slot content */}
       <div className="flex-1 w-full min-h-0 flex items-center justify-center">
         {occupied ? (
-          <VerticalCarGraphic styleIdx={styleIdx} isFitMode={isFitMode} />
+          <VerticalCarGraphic car={carStyle} isFitMode={isFitMode} />
         ) : (
           <span
             className={`font-sans font-black uppercase tracking-tight whitespace-nowrap leading-none [writing-mode:vertical-rl] rotate-180 ${
